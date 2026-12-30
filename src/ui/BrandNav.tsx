@@ -2,7 +2,10 @@
 
 import { useState } from 'react';
 
-const NAV_ITEMS = [{ id: 'cinematic-video-showcase', label: 'Showcase' }];
+const NAV_ITEMS = [
+  { id: 'zyntra-hero', label: 'Zyntra' },
+  { id: 'cinematic-video-showcase', label: 'Editions' },
+];
 
 export function BrandNav() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -19,24 +22,28 @@ export function BrandNav() {
     <header className="brand-nav">
       <div className="brand-nav-inner">
         <a
-          href="#cinematic-video-showcase"
+          href="#zyntra-hero"
           className="brand-logo"
           onClick={(e) => {
             e.preventDefault();
-            scrollToSection('cinematic-video-showcase');
+            scrollToSection('zyntra-hero');
           }}
         >
-          <span className="brand-claw-bar" aria-hidden="true" />
-          <span className="brand-wordmark">MONSTER</span>
-          <span className="brand-submark">CINEMATIC EXPERIENCE</span>
+          <span
+            className="brand-claw-bar"
+            style={{ background: '#8b5cf6', boxShadow: '0 0 10px rgba(139, 92, 246, 0.45)' }}
+            aria-hidden="true"
+          />
+          <span className="brand-wordmark">ZYNTRA</span>
+          <span className="brand-submark">CYBER ENERGY</span>
         </a>
 
         <nav className="brand-links" aria-label="Primary navigation">
-          {NAV_ITEMS.map((item) => (
+          {NAV_ITEMS.map((item, idx) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="brand-link is-active"
+              className={`brand-link ${idx === 0 ? 'is-active' : ''}`}
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection(item.id);

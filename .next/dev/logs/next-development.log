@@ -7,3 +7,15 @@
 {"timestamp":"00:07:35.540","source":"Server","level":"LOG","message":"✓ Compiled in 1070ms"}
 {"timestamp":"00:10:07.608","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
 {"timestamp":"00:11:09.826","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:12:35.015","source":"Server","level":"LOG","message":"✓ Compiled in 22ms"}
+{"timestamp":"00:12:57.434","source":"Server","level":"LOG","message":"✓ Compiled in 21ms"}
+{"timestamp":"00:13:48.354","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:14:22.446","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:16:06.686","source":"Server","level":"LOG","message":"✓ Compiled in 73ms"}
+{"timestamp":"00:27:29.013","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:30:24.188","source":"Server","level":"LOG","message":"✓ Compiled in 158ms"}
+{"timestamp":"00:30:49.117","source":"Server","level":"LOG","message":"✓ Compiled in 15ms"}
+{"timestamp":"00:31:42.254","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:32:29.390","source":"Server","level":"LOG","message":"✓ Compiled in 147ms"}
+{"timestamp":"01:26:09.673","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"01:26:30.495","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
