@@ -748,23 +748,31 @@ const blueEdition = {
         condensationIntensity: 0.22
     },
     environment: {
-        hdriIntensity: 1.0,
-        backgroundColor: '#030712',
-        fogColor: '#030712',
-        fogDensity: 0.065,
+        hdriIntensity: 0.92,
+        backgroundColor: '#040914',
+        fogColor: '#040914',
+        fogDensity: 0.062,
+        floorColor: '#081124',
+        floorRoughness: 0.52,
+        particleColor: '#38bdf8',
+        particleOpacity: 0.35,
         lights: {
             key: {
                 color: '#e0f2fe',
-                intensity: 2.2,
+                intensity: 2.15,
                 position: [
                     2.4,
                     3.0,
                     2.8
                 ]
             },
+            fill: {
+                color: '#bae6fd',
+                intensity: 0.46
+            },
             rimLeft: {
-                color: '#06b6d4',
-                intensity: 3.0,
+                color: '#0284c7',
+                intensity: 2.85,
                 position: [
                     -3.0,
                     1.5,
@@ -772,8 +780,8 @@ const blueEdition = {
                 ]
             },
             rimRight: {
-                color: '#8b5cf6',
-                intensity: 2.4,
+                color: '#38bdf8',
+                intensity: 2.2,
                 position: [
                     3.0,
                     1.2,
@@ -781,11 +789,11 @@ const blueEdition = {
                 ]
             },
             ambientFill: {
-                color: '#67e8f9',
-                intensity: 0.3
+                color: '#7dd3fc',
+                intensity: 0.28
             }
         },
-        backdropAccentColor: '#06b6d4'
+        backdropAccentColor: '#0284c7'
     },
     motion: {
         idleFloatY: 0.05,
@@ -854,10 +862,14 @@ const originalGreen = {
         condensationIntensity: 0.22
     },
     environment: {
-        hdriIntensity: 1.0,
-        backgroundColor: '#050806',
-        fogColor: '#050806',
-        fogDensity: 0.055,
+        hdriIntensity: 0.9,
+        backgroundColor: '#050705',
+        fogColor: '#050705',
+        fogDensity: 0.06,
+        floorColor: '#0b0e0b',
+        floorRoughness: 0.6,
+        particleColor: '#95ff00',
+        particleOpacity: 0.38,
         lights: {
             key: {
                 color: '#f0fdf4',
@@ -868,9 +880,13 @@ const originalGreen = {
                     3.0
                 ]
             },
+            fill: {
+                color: '#d1fae5',
+                intensity: 0.45
+            },
             rimLeft: {
-                color: '#22c55e',
-                intensity: 3.0,
+                color: '#95ff00',
+                intensity: 2.85,
                 position: [
                     -3.0,
                     1.5,
@@ -878,8 +894,8 @@ const originalGreen = {
                 ]
             },
             rimRight: {
-                color: '#86efac',
-                intensity: 1.9,
+                color: '#4ade80',
+                intensity: 1.85,
                 position: [
                     3.0,
                     1.0,
@@ -888,10 +904,10 @@ const originalGreen = {
             },
             ambientFill: {
                 color: '#bbf7d0',
-                intensity: 0.3
+                intensity: 0.28
             }
         },
-        backdropAccentColor: '#22c55e'
+        backdropAccentColor: '#4d7c0f'
     },
     motion: {
         idleFloatY: 0.045,
@@ -960,23 +976,31 @@ const ultraFantasyRubyRed = {
         condensationIntensity: 0.25
     },
     environment: {
-        hdriIntensity: 1.0,
-        backgroundColor: '#14060d',
-        fogColor: '#14060d',
-        fogDensity: 0.055,
+        hdriIntensity: 0.95,
+        backgroundColor: '#13050c',
+        fogColor: '#13050c',
+        fogDensity: 0.058,
+        floorColor: '#190810',
+        floorRoughness: 0.52,
+        particleColor: '#f472b6',
+        particleOpacity: 0.36,
         lights: {
             key: {
                 color: '#fce7f3',
-                intensity: 2.2,
+                intensity: 2.15,
                 position: [
                     2.2,
                     3.0,
                     3.2
                 ]
             },
+            fill: {
+                color: '#fbcfe8',
+                intensity: 0.48
+            },
             rimLeft: {
-                color: '#f43f5e',
-                intensity: 2.8,
+                color: '#e11d48',
+                intensity: 2.75,
                 position: [
                     -3.0,
                     1.6,
@@ -984,8 +1008,8 @@ const ultraFantasyRubyRed = {
                 ]
             },
             rimRight: {
-                color: '#38bdf8',
-                intensity: 1.8,
+                color: '#ec4899',
+                intensity: 2.0,
                 position: [
                     3.0,
                     1.0,
@@ -994,10 +1018,10 @@ const ultraFantasyRubyRed = {
             },
             ambientFill: {
                 color: '#fbcfe8',
-                intensity: 0.35
+                intensity: 0.32
             }
         },
-        backdropAccentColor: '#ec4899'
+        backdropAccentColor: '#be185d'
     },
     motion: {
         idleFloatY: 0.045,
@@ -1066,10 +1090,14 @@ const ultraPeachyKeen = {
         condensationIntensity: 0.25
     },
     environment: {
-        hdriIntensity: 1.0,
-        backgroundColor: '#120906',
-        fogColor: '#120906',
+        hdriIntensity: 0.95,
+        backgroundColor: '#120805',
+        fogColor: '#120805',
         fogDensity: 0.055,
+        floorColor: '#170c08',
+        floorRoughness: 0.56,
+        particleColor: '#fb923c',
+        particleOpacity: 0.34,
         lights: {
             key: {
                 color: '#ffedd5',
@@ -1080,9 +1108,13 @@ const ultraPeachyKeen = {
                     3.0
                 ]
             },
+            fill: {
+                color: '#fed7aa',
+                intensity: 0.52
+            },
             rimLeft: {
                 color: '#fb923c',
-                intensity: 2.8,
+                intensity: 2.9,
                 position: [
                     -3.0,
                     1.4,
@@ -1090,8 +1122,8 @@ const ultraPeachyKeen = {
                 ]
             },
             rimRight: {
-                color: '#fda4af',
-                intensity: 1.8,
+                color: '#fdba74',
+                intensity: 1.9,
                 position: [
                     2.8,
                     1.2,
@@ -1100,10 +1132,10 @@ const ultraPeachyKeen = {
             },
             ambientFill: {
                 color: '#fed7aa',
-                intensity: 0.35
+                intensity: 0.34
             }
         },
-        backdropAccentColor: '#f97316'
+        backdropAccentColor: '#ea580c'
     },
     motion: {
         idleFloatY: 0.05,
@@ -1172,23 +1204,31 @@ const zeroUltra = {
         condensationIntensity: 0.25
     },
     environment: {
-        hdriIntensity: 1.0,
-        backgroundColor: '#07090d',
-        fogColor: '#07090d',
-        fogDensity: 0.06,
+        hdriIntensity: 0.88,
+        backgroundColor: '#090b0f',
+        fogColor: '#090b0f',
+        fogDensity: 0.055,
+        floorColor: '#12151c',
+        floorRoughness: 0.54,
+        particleColor: '#cbd5e1',
+        particleOpacity: 0.3,
         lights: {
             key: {
                 color: '#f8fafc',
-                intensity: 2.1,
+                intensity: 1.95,
                 position: [
                     2.4,
                     3.2,
                     3.0
                 ]
             },
+            fill: {
+                color: '#e2e8f0',
+                intensity: 0.5
+            },
             rimLeft: {
-                color: '#7dd3fc',
-                intensity: 2.6,
+                color: '#94a3b8',
+                intensity: 2.4,
                 position: [
                     -3.0,
                     1.5,
@@ -1197,7 +1237,7 @@ const zeroUltra = {
             },
             rimRight: {
                 color: '#e2e8f0',
-                intensity: 1.9,
+                intensity: 1.85,
                 position: [
                     3.0,
                     1.0,
@@ -1206,10 +1246,10 @@ const zeroUltra = {
             },
             ambientFill: {
                 color: '#cbd5e1',
-                intensity: 0.32
+                intensity: 0.3
             }
         },
-        backdropAccentColor: '#38bdf8'
+        backdropAccentColor: '#64748b'
     },
     motion: {
         idleFloatY: 0.04,
@@ -1651,7 +1691,7 @@ function ExperienceHUD() {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/ui/ExperienceHUD.tsx",
-                                lineNumber: 44,
+                                lineNumber: 48,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -1659,7 +1699,7 @@ function ExperienceHUD() {
                                 children: flavour.name
                             }, void 0, false, {
                                 fileName: "[project]/src/ui/ExperienceHUD.tsx",
-                                lineNumber: 47,
+                                lineNumber: 51,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1667,11 +1707,11 @@ function ExperienceHUD() {
                                 children: flavour.tagline
                             }, void 0, false, {
                                 fileName: "[project]/src/ui/ExperienceHUD.tsx",
-                                lineNumber: 48,
+                                lineNumber: 52,
                                 columnNumber: 11
                             }, this)
                         ]
-                    }, void 0, true, {
+                    }, activeFlavourId, true, {
                         fileName: "[project]/src/ui/ExperienceHUD.tsx",
                         lineNumber: 43,
                         columnNumber: 9
@@ -1684,7 +1724,7 @@ function ExperienceHUD() {
                                 children: "Blender GLB not yet exported:"
                             }, void 0, false, {
                                 fileName: "[project]/src/ui/ExperienceHUD.tsx",
-                                lineNumber: 53,
+                                lineNumber: 57,
                                 columnNumber: 13
                             }, this),
                             ' ',
@@ -1692,13 +1732,13 @@ function ExperienceHUD() {
                                 children: flavour.assets.canGlb
                             }, void 0, false, {
                                 fileName: "[project]/src/ui/ExperienceHUD.tsx",
-                                lineNumber: 54,
+                                lineNumber: 58,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/ui/ExperienceHUD.tsx",
-                        lineNumber: 52,
+                        lineNumber: 56,
                         columnNumber: 11
                     }, this) : null
                 ]
@@ -1727,31 +1767,31 @@ function ExperienceHUD() {
                                     }
                                 }, void 0, false, {
                                     fileName: "[project]/src/ui/ExperienceHUD.tsx",
-                                    lineNumber: 71,
+                                    lineNumber: 75,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                     children: item.name
                                 }, void 0, false, {
                                     fileName: "[project]/src/ui/ExperienceHUD.tsx",
-                                    lineNumber: 75,
+                                    lineNumber: 79,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, item.id, true, {
                             fileName: "[project]/src/ui/ExperienceHUD.tsx",
-                            lineNumber: 64,
+                            lineNumber: 68,
                             columnNumber: 15
                         }, this);
                     })
                 }, void 0, false, {
                     fileName: "[project]/src/ui/ExperienceHUD.tsx",
-                    lineNumber: 60,
+                    lineNumber: 64,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/ui/ExperienceHUD.tsx",
-                lineNumber: 59,
+                lineNumber: 63,
                 columnNumber: 7
             }, this)
         ]

@@ -40,7 +40,11 @@ export function ExperienceHUD() {
 
       {/* Single-source-of-truth editorial block synced directly to activeFlavourId */}
       <main className="hud-main">
-        <section className="editorial-edition-panel" aria-live="polite">
+        <section
+          key={activeFlavourId}
+          className="editorial-edition-panel"
+          aria-live="polite"
+        >
           <p className="story-kicker">
             EDITION 0{editionIdx + 1} / {flavour.ui.badgeText}
           </p>

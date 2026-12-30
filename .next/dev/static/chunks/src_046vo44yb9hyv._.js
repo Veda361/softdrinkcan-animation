@@ -803,7 +803,9 @@ function StageDirector() {
     const flavour = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$flavours$2f$index$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getFlavourById"])(activeFlavourId);
     const productRootRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const rigHandlesRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const fractureHandlesRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const [rigReady, setRigReady] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [fractureReady, setFractureReady] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const activeTimelineRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const explodedScrollActiveRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(false);
     const dragRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])({
@@ -819,6 +821,13 @@ function StageDirector() {
             setRigReady(true);
         }
     }["StageDirector.useCallback[handleRigReady]"], []);
+    const handleFractureReady = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
+        "StageDirector.useCallback[handleFractureReady]": (handles)=>{
+            fractureHandlesRef.current = handles;
+            if (handles.fractureRoot) handles.fractureRoot.visible = false;
+            setFractureReady(true);
+        }
+    }["StageDirector.useCallback[handleFractureReady]"], []);
     // 1. 4-Scene Cinematic Opening Reveal
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "StageDirector.useEffect": ()=>{
@@ -928,19 +937,20 @@ function StageDirector() {
         openingPlayed,
         transitionPhase
     ]);
-    // 4. Single Authoritative 5-Edition Scroll-Driven Exploded Showcase
+    // 4. Single Authoritative 5-Edition Scroll-Driven Fracture & Liquid Burst Showcase
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "StageDirector.useEffect": ()=>{
             const group = productRootRef.current;
             const handles = rigHandlesRef.current;
-            if (!group || !handles || !rigReady || !openingPlayed || typeof document === 'undefined') {
+            const fHandles = fractureHandlesRef.current;
+            if (!group || !handles || !rigReady || !fractureReady || !openingPlayed || typeof document === 'undefined') {
                 return;
             }
             (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$scene$2f$materials$2f$canMaterials$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["preloadAllFlavourTextures"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$flavours$2f$index$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["FLAVOURS"]);
             __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$engine$2f$CameraRig$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["sharedZoomState"].factor = 1.0;
             const explodedEl = document.getElementById('exploded-showcase-track');
             if (!explodedEl) return;
-            const st = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$timelines$2f$explodedProductTimelines$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createFiveEditionExplodedTrigger"])(explodedEl, handles, group, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$engine$2f$CameraRig$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["sharedCameraGoal"], size.width, size.height, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$flavours$2f$index$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["FLAVOURS"].length, reducedMotion, {
+            const st = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$timelines$2f$explodedProductTimelines$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createFiveEditionExplodedTrigger"])(explodedEl, handles, fHandles, group, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$engine$2f$CameraRig$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["sharedCameraGoal"], size.width, size.height, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$config$2f$flavours$2f$index$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["FLAVOURS"].length, reducedMotion, {
                 "StageDirector.useEffect.st": ()=>!dragRef.current.isDragging
             }["StageDirector.useEffect.st"], {
                 "StageDirector.useEffect.st": (editionIdx)=>{
@@ -970,6 +980,7 @@ function StageDirector() {
         }
     }["StageDirector.useEffect"], [
         rigReady,
+        fractureReady,
         openingPlayed,
         reducedMotion,
         size.width,
@@ -1016,7 +1027,7 @@ function StageDirector() {
                 environment: flavour.environment
             }, void 0, false, {
                 fileName: "[project]/src/engine/StageDirector.tsx",
-                lineNumber: 248,
+                lineNumber: 267,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("group", {
@@ -1028,27 +1039,27 @@ function StageDirector() {
                         onRigReady: handleRigReady
                     }, void 0, false, {
                         fileName: "[project]/src/engine/StageDirector.tsx",
-                        lineNumber: 252,
+                        lineNumber: 271,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/engine/StageDirector.tsx",
-                    lineNumber: 251,
+                    lineNumber: 270,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/engine/StageDirector.tsx",
-                lineNumber: 250,
+                lineNumber: 269,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/engine/StageDirector.tsx",
-        lineNumber: 247,
+        lineNumber: 266,
         columnNumber: 5
     }, this);
 }
-_s(StageDirector, "ka1i++Mnp4Dm65Q+jzgADA0jwGM=", false, function() {
+_s(StageDirector, "SfoOEq/TxNjHWocvsnv1G/m8odE=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__D__as__useThree$3e$__["useThree"],
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$state$2f$experienceStore$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useExperienceStore"],
@@ -1106,6 +1117,7 @@ __turbopack_context__.s([
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__F__as__useFrame$3e$__ = __turbopack_context__.i("[project]/node_modules/@react-three/fiber/dist/events-e51d7528.esm.js [app-client] (ecmascript) <export F as useFrame>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__ = __turbopack_context__.i("[project]/node_modules/gsap/index.js [app-client] (ecmascript) <locals>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/three/build/three.core.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$state$2f$experienceStore$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/state/experienceStore.ts [app-client] (ecmascript)");
 ;
@@ -1115,7 +1127,8 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
-function AtmosphericParticles({ accentColor }) {
+;
+function AtmosphericParticles({ accentColor, opacity = 0.35 }) {
     _s();
     const qualityTier = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$state$2f$experienceStore$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useExperienceStore"])({
         "AtmosphericParticles.useExperienceStore[qualityTier]": (s)=>s.qualityTier
@@ -1130,7 +1143,6 @@ function AtmosphericParticles({ accentColor }) {
             if (count === 0) return null;
             const positions = new Float32Array(count * 3);
             for(let i = 0; i < count; i++){
-                // Deterministic pseudo-random distribution around the studio volume
                 const s1 = Math.sin(i * 12.9898) * 43758.5453;
                 const s2 = Math.sin(i * 78.233) * 43758.5453;
                 const s3 = Math.sin(i * 39.346) * 43758.5453;
@@ -1154,7 +1166,7 @@ function AtmosphericParticles({ accentColor }) {
                 size: 0.0022,
                 color: new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](accentColor),
                 transparent: true,
-                opacity: 0.38,
+                opacity,
                 depthWrite: false,
                 blending: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AdditiveBlending"]
             });
@@ -1162,10 +1174,30 @@ function AtmosphericParticles({ accentColor }) {
     }["AtmosphericParticles.useMemo[material]"], []);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "AtmosphericParticles.useEffect": ()=>{
-            material.color.set(accentColor);
+            const target = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](accentColor);
+            const ctx = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].context({
+                "AtmosphericParticles.useEffect.ctx": ()=>{
+                    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(material.color, {
+                        r: target.r,
+                        g: target.g,
+                        b: target.b,
+                        duration: 0.9,
+                        ease: 'power2.out'
+                    });
+                    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(material, {
+                        opacity,
+                        duration: 0.9,
+                        ease: 'power2.out'
+                    });
+                }
+            }["AtmosphericParticles.useEffect.ctx"]);
+            return ({
+                "AtmosphericParticles.useEffect": ()=>ctx.revert()
+            })["AtmosphericParticles.useEffect"];
         }
     }["AtmosphericParticles.useEffect"], [
         accentColor,
+        opacity,
         material
     ]);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
@@ -1194,7 +1226,6 @@ function AtmosphericParticles({ accentColor }) {
         "AtmosphericParticles.useFrame": (state, delta)=>{
             if (!pointsRef.current || reducedMotion || count === 0) return;
             pointsRef.current.rotation.y += delta * 0.025;
-            // Subtle camera-relative atmospheric drift
             pointsRef.current.position.x = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["MathUtils"].lerp(pointsRef.current.position.x, state.pointer.x * 0.015, 1 - Math.exp(-delta * 2.5));
         }
     }["AtmosphericParticles.useFrame"]);
@@ -1205,7 +1236,7 @@ function AtmosphericParticles({ accentColor }) {
         material: material
     }, void 0, false, {
         fileName: "[project]/src/scene/environments/AtmosphericParticles.tsx",
-        lineNumber: 79,
+        lineNumber: 99,
         columnNumber: 10
     }, this);
 }
@@ -1251,9 +1282,7 @@ var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.sign
 ;
 ;
 ;
-/**
- * Lightweight radial studio backdrop gradient (single draw call, zero postprocessing).
- */ function StudioBackdrop({ accentColor }) {
+function StudioBackdrop({ accentColor, baseColor }) {
     _s();
     const matRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const uniforms = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useMemo"])({
@@ -1262,23 +1291,40 @@ var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.sign
                     value: new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](accentColor)
                 },
                 uBase: {
-                    value: new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"]('#050505')
+                    value: new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](baseColor)
                 }
             })
     }["StudioBackdrop.useMemo[uniforms]"], []);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "StudioBackdrop.useEffect": ()=>{
             if (!matRef.current) return;
-            const target = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](accentColor);
-            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(matRef.current.uniforms.uAccent.value, {
-                r: target.r,
-                g: target.g,
-                b: target.b,
-                duration: 0.85
-            });
+            const targetAccent = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](accentColor);
+            const targetBase = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](baseColor);
+            const ctx = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].context({
+                "StudioBackdrop.useEffect.ctx": ()=>{
+                    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(matRef.current.uniforms.uAccent.value, {
+                        r: targetAccent.r,
+                        g: targetAccent.g,
+                        b: targetAccent.b,
+                        duration: 0.9,
+                        ease: 'power2.out'
+                    });
+                    __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(matRef.current.uniforms.uBase.value, {
+                        r: targetBase.r,
+                        g: targetBase.g,
+                        b: targetBase.b,
+                        duration: 0.9,
+                        ease: 'power2.out'
+                    });
+                }
+            }["StudioBackdrop.useEffect.ctx"]);
+            return ({
+                "StudioBackdrop.useEffect": ()=>ctx.revert()
+            })["StudioBackdrop.useEffect"];
         }
     }["StudioBackdrop.useEffect"], [
-        accentColor
+        accentColor,
+        baseColor
     ]);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
         position: [
@@ -1295,7 +1341,7 @@ var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.sign
                 ]
             }, void 0, false, {
                 fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                lineNumber: 40,
+                lineNumber: 55,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("shaderMaterial", {
@@ -1315,20 +1361,20 @@ var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.sign
           varying vec2 vUv;
           void main() {
             float d = distance(vUv, vec2(0.52, 0.48));
-            float glow = smoothstep(0.65, 0.0, d) * 0.14;
+            float glow = smoothstep(0.65, 0.0, d) * 0.15;
             vec3 col = mix(uBase, uAccent, glow);
             gl_FragColor = vec4(col, 1.0);
           }
         `
             }, void 0, false, {
                 fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                lineNumber: 41,
+                lineNumber: 56,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-        lineNumber: 39,
+        lineNumber: 54,
         columnNumber: 5
     }, this);
 }
@@ -1347,9 +1393,9 @@ function EnvironmentScene({ environment }) {
     const bgRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const fogRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const floorMatRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
-    // Base intensities smoothly interpolated on flavour change
     const baseIntensities = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])({
         key: environment.lights.key.intensity * 0.85,
+        fill: environment.lights.fill.intensity,
         rimLeft: environment.lights.rimLeft.intensity * 0.85,
         rimRight: environment.lights.rimRight.intensity * 0.85,
         ambient: environment.lights.ambientFill.intensity * 0.85,
@@ -1365,83 +1411,107 @@ function EnvironmentScene({ environment }) {
         "EnvironmentScene.useEffect": ()=>{
             const ctx = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].context({
                 "EnvironmentScene.useEffect.ctx": ()=>{
-                    // Smoothly transition background, fog, and studio floor toward edition atmosphere
                     const bgTarget = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](environment.backgroundColor);
+                    const fogTarget = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](environment.fogColor);
+                    const floorTarget = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](environment.floorColor);
                     if (bgRef.current) {
                         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(bgRef.current, {
                             r: bgTarget.r,
                             g: bgTarget.g,
                             b: bgTarget.b,
-                            duration: 0.85
+                            duration: 0.9,
+                            ease: 'power2.out'
                         });
                     }
                     if (fogRef.current) {
                         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(fogRef.current.color, {
-                            r: bgTarget.r,
-                            g: bgTarget.g,
-                            b: bgTarget.b,
-                            duration: 0.85
+                            r: fogTarget.r,
+                            g: fogTarget.g,
+                            b: fogTarget.b,
+                            duration: 0.9,
+                            ease: 'power2.out'
+                        });
+                        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(fogRef.current, {
+                            density: environment.fogDensity,
+                            duration: 0.9
                         });
                     }
                     if (floorMatRef.current) {
-                        const floorTarget = bgTarget.clone().offsetHSL(0, 0, 0.04);
                         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(floorMatRef.current.color, {
                             r: floorTarget.r,
                             g: floorTarget.g,
                             b: floorTarget.b,
-                            duration: 0.85
+                            duration: 0.9,
+                            ease: 'power2.out'
+                        });
+                        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(floorMatRef.current, {
+                            roughness: environment.floorRoughness,
+                            duration: 0.9
                         });
                     }
                     if (keyRef.current) {
-                        const targetColor = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](environment.lights.key.color);
+                        const c = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](environment.lights.key.color);
                         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(keyRef.current.color, {
-                            r: targetColor.r,
-                            g: targetColor.g,
-                            b: targetColor.b,
-                            duration: 0.8
+                            r: c.r,
+                            g: c.g,
+                            b: c.b,
+                            duration: 0.85
                         });
                         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(baseIntensities.current, {
                             key: environment.lights.key.intensity * 0.85,
-                            duration: 0.8
+                            duration: 0.85
+                        });
+                    }
+                    if (fillRef.current) {
+                        const c = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](environment.lights.fill.color);
+                        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(fillRef.current.color, {
+                            r: c.r,
+                            g: c.g,
+                            b: c.b,
+                            duration: 0.85
+                        });
+                        __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(baseIntensities.current, {
+                            fill: environment.lights.fill.intensity,
+                            duration: 0.85
                         });
                     }
                     if (rimLeftRef.current) {
-                        const targetColor = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](environment.lights.rimLeft.color);
+                        const c = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](environment.lights.rimLeft.color);
                         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(baseIntensities.current.rimLeftColor, {
-                            r: targetColor.r,
-                            g: targetColor.g,
-                            b: targetColor.b,
-                            duration: 0.8
+                            r: c.r,
+                            g: c.g,
+                            b: c.b,
+                            duration: 0.85
                         });
                         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(baseIntensities.current, {
                             rimLeft: environment.lights.rimLeft.intensity * 0.85,
-                            duration: 0.8
+                            duration: 0.85
                         });
                     }
                     if (rimRightRef.current) {
-                        const targetColor = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](environment.lights.rimRight.color);
+                        const c = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](environment.lights.rimRight.color);
                         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(rimRightRef.current.color, {
-                            r: targetColor.r,
-                            g: targetColor.g,
-                            b: targetColor.b,
-                            duration: 0.8
+                            r: c.r,
+                            g: c.g,
+                            b: c.b,
+                            duration: 0.85
                         });
                         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(baseIntensities.current, {
                             rimRight: environment.lights.rimRight.intensity * 0.85,
-                            duration: 0.8
+                            duration: 0.85
                         });
                     }
                     if (ambientRef.current) {
-                        const targetColor = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](environment.lights.ambientFill.color);
+                        const c = new __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Color"](environment.lights.ambientFill.color);
                         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(ambientRef.current.color, {
-                            r: targetColor.r,
-                            g: targetColor.g,
-                            b: targetColor.b,
-                            duration: 0.8
+                            r: c.r,
+                            g: c.g,
+                            b: c.b,
+                            duration: 0.85
                         });
                         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].to(baseIntensities.current, {
                             ambient: environment.lights.ambientFill.intensity * 0.85,
-                            duration: 0.8
+                            duration: 0.85
                         });
                     }
                 }
@@ -1453,14 +1523,13 @@ function EnvironmentScene({ environment }) {
     }["EnvironmentScene.useEffect"], [
         environment
     ]);
-    // Apply GSAP lighting choreography scales & green energy pulse without React re-renders
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__F__as__useFrame$3e$__["useFrame"])({
         "EnvironmentScene.useFrame": ()=>{
             if (keyRef.current) {
                 keyRef.current.intensity = baseIntensities.current.key * __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$timelines$2f$productTimelines$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["sharedLightingRig"].keyScale;
             }
             if (fillRef.current) {
-                fillRef.current.intensity = 0.5 * __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$timelines$2f$productTimelines$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["sharedLightingRig"].fillScale;
+                fillRef.current.intensity = baseIntensities.current.fill * __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$timelines$2f$productTimelines$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["sharedLightingRig"].fillScale;
             }
             if (ambientRef.current) {
                 ambientRef.current.intensity = baseIntensities.current.ambient * __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$timelines$2f$productTimelines$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["sharedLightingRig"].ambientScale;
@@ -1485,7 +1554,7 @@ function EnvironmentScene({ environment }) {
                 ]
             }, void 0, false, {
                 fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                lineNumber: 208,
+                lineNumber: 232,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("fogExp2", {
@@ -1497,21 +1566,23 @@ function EnvironmentScene({ environment }) {
                 ]
             }, void 0, false, {
                 fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                lineNumber: 209,
+                lineNumber: 233,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StudioBackdrop, {
-                accentColor: environment.backdropAccentColor
+                accentColor: environment.backdropAccentColor,
+                baseColor: environment.backgroundColor
             }, void 0, false, {
                 fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                lineNumber: 211,
+                lineNumber: 235,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$scene$2f$environments$2f$AtmosphericParticles$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AtmosphericParticles"], {
-                accentColor: environment.backdropAccentColor
+                accentColor: environment.particleColor,
+                opacity: environment.particleOpacity
             }, void 0, false, {
                 fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                lineNumber: 212,
+                lineNumber: 239,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -1534,7 +1605,7 @@ function EnvironmentScene({ environment }) {
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                        lineNumber: 220,
+                        lineNumber: 249,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
@@ -1544,13 +1615,13 @@ function EnvironmentScene({ environment }) {
                         metalness: 0.18
                     }, void 0, false, {
                         fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                        lineNumber: 221,
+                        lineNumber: 250,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                lineNumber: 215,
+                lineNumber: 244,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ambientLight", {
@@ -1559,7 +1630,7 @@ function EnvironmentScene({ environment }) {
                 intensity: environment.lights.ambientFill.intensity * 0.85
             }, void 0, false, {
                 fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                lineNumber: 229,
+                lineNumber: 258,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("directionalLight", {
@@ -1578,7 +1649,7 @@ function EnvironmentScene({ environment }) {
                 "shadow-normalBias": 0.01
             }, void 0, false, {
                 fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                lineNumber: 236,
+                lineNumber: 264,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("directionalLight", {
@@ -1588,11 +1659,11 @@ function EnvironmentScene({ environment }) {
                     0.15,
                     0.35
                 ],
-                color: "#cbd5e1",
-                intensity: 0.5
+                color: environment.lights.fill.color,
+                intensity: environment.lights.fill.intensity
             }, void 0, false, {
                 fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                lineNumber: 249,
+                lineNumber: 276,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("spotLight", {
@@ -1604,7 +1675,7 @@ function EnvironmentScene({ environment }) {
                 penumbra: 0.85
             }, void 0, false, {
                 fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                lineNumber: 257,
+                lineNumber: 283,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("spotLight", {
@@ -1616,7 +1687,7 @@ function EnvironmentScene({ environment }) {
                 penumbra: 0.85
             }, void 0, false, {
                 fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                lineNumber: 266,
+                lineNumber: 292,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Environment$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Environment"], {
@@ -1644,7 +1715,7 @@ function EnvironmentScene({ environment }) {
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                        lineNumber: 280,
+                        lineNumber: 305,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Lightformer$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Lightformer"], {
@@ -1668,7 +1739,7 @@ function EnvironmentScene({ environment }) {
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                        lineNumber: 288,
+                        lineNumber: 313,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Lightformer$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Lightformer"], {
@@ -1692,7 +1763,7 @@ function EnvironmentScene({ environment }) {
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                        lineNumber: 296,
+                        lineNumber: 321,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$Lightformer$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Lightformer"], {
@@ -1716,13 +1787,13 @@ function EnvironmentScene({ environment }) {
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                        lineNumber: 304,
+                        lineNumber: 329,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                lineNumber: 276,
+                lineNumber: 301,
                 columnNumber: 7
             }, this),
             qualityTier !== 'low' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$ContactShadows$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ContactShadows"], {
@@ -1738,13 +1809,13 @@ function EnvironmentScene({ environment }) {
                 resolution: qualityTier === 'high' ? 512 : 256
             }, void 0, false, {
                 fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-                lineNumber: 315,
+                lineNumber: 340,
                 columnNumber: 9
             }, this) : null
         ]
     }, void 0, true, {
         fileName: "[project]/src/scene/environments/EnvironmentScene.tsx",
-        lineNumber: 207,
+        lineNumber: 231,
         columnNumber: 5
     }, this);
 }
@@ -2183,12 +2254,14 @@ if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelper
 
 
 __turbopack_context__.s([
-    "applyExplodedTransforms",
-    ()=>applyExplodedTransforms,
+    "applyFractureAndShellTransforms",
+    ()=>applyFractureAndShellTransforms,
     "createFiveEditionExplodedTrigger",
     ()=>createFiveEditionExplodedTrigger,
     "restoreAssembledTransforms",
-    ()=>restoreAssembledTransforms
+    ()=>restoreAssembledTransforms,
+    "sharedFractureState",
+    ()=>sharedFractureState
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__ = __turbopack_context__.i("[project]/node_modules/gsap/index.js [app-client] (ecmascript) <locals>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$ScrollTrigger$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/gsap/ScrollTrigger.js [app-client] (ecmascript)");
@@ -2199,7 +2272,19 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$timelines$2f$productT
 if ("TURBOPACK compile-time truthy", 1) {
     __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].registerPlugin(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$ScrollTrigger$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ScrollTrigger"]);
 }
-function restoreAssembledTransforms(handles) {
+const sharedFractureState = {
+    crack: 0,
+    open: 0,
+    burst: 0,
+    active: false
+};
+function restoreAssembledTransforms(handles, fractureHandles) {
+    sharedFractureState.crack = 0;
+    sharedFractureState.open = 0;
+    sharedFractureState.burst = 0;
+    if (handles.canBody) handles.canBody.visible = true;
+    if (handles.canCondensation) handles.canCondensation.visible = true;
+    if (fractureHandles?.fractureRoot) fractureHandles.fractureRoot.visible = false;
     const map = [
         [
             handles.canBody,
@@ -2230,35 +2315,60 @@ function restoreAssembledTransforms(handles) {
         obj.scale.set(1, 1, 1);
     }
 }
-function applyExplodedTransforms(handles, explosionFactor, isMobile, reducedMotion) {
-    const scale = reducedMotion ? 0.35 : isMobile ? 0.72 : 1.0;
-    const e = Math.max(0, Math.min(1, explosionFactor)) * scale;
-    const bodyInit = handles.initialTransforms['Can_Body'];
+function applyFractureAndShellTransforms(handles, fractureHandles, crack, open, burst, isMobile, reducedMotion) {
+    const scale = reducedMotion ? 0.35 : isMobile ? 0.78 : 1.0;
+    const c = Math.max(0, Math.min(1, crack));
+    const o = Math.max(0, Math.min(1, open)) * scale;
+    const b = Math.max(0, Math.min(1, burst)) * scale;
+    sharedFractureState.crack = c;
+    sharedFractureState.open = o;
+    sharedFractureState.burst = b;
+    const isSplit = o > 0.01;
+    if (handles.canBody) handles.canBody.visible = !isSplit;
+    if (handles.canCondensation) handles.canCondensation.visible = !isSplit;
+    if (fractureHandles?.fractureRoot) {
+        fractureHandles.fractureRoot.visible = c > 0.01 || isSplit;
+    }
+    // Progressive central crack formation on intact can before shell separation
+    if (fractureHandles?.seamCrack) {
+        fractureHandles.seamCrack.visible = c > 0.01 && o < 0.18;
+        const grow = Math.max(0.05, c);
+        fractureHandles.seamCrack.scale.set(grow, 0.25 + 0.75 * grow, grow);
+    }
+    // Physical upper/lower shell splitting exposing inner aluminium
+    if (fractureHandles?.shellUpper && fractureHandles?.shellLower) {
+        fractureHandles.shellUpper.visible = isSplit;
+        fractureHandles.shellLower.visible = isSplit;
+        fractureHandles.shellUpper.position.set(0.010 * o, 0.026 * o, -0.008 * o);
+        fractureHandles.shellUpper.rotation.set(-0.08 * o, 0.06 * o, -0.16 * o);
+        fractureHandles.shellLower.position.set(-0.010 * o, -0.026 * o, 0.008 * o);
+        fractureHandles.shellLower.rotation.set(0.08 * o, -0.04 * o, 0.14 * o);
+    }
+    // Purposeful aluminium shards peeling from the fracture edges
+    fractureHandles?.fragments.forEach((frag, idx)=>{
+        frag.visible = isSplit;
+        const dir = idx % 2 === 0 ? 1 : -1;
+        frag.position.set(dir * (0.014 + idx * 0.005) * o, (idx - 1.5) * 0.012 * o, (0.018 + idx * 0.006) * o);
+        frag.rotation.set(0.5 * o * dir, 0.8 * o, 0.6 * o * dir);
+    });
+    // TopRim & PullTab ride coherently with the upper shell
     const topRimInit = handles.initialTransforms['Can_TopRim'];
-    const pullTabInit = handles.initialTransforms['Can_PullTab'];
-    const condInit = handles.initialTransforms['Can_Condensation'];
-    const clawInit = handles.initialTransforms['Can_ClawEmblem'];
-    if (handles.canBody && bodyInit) {
-        handles.canBody.position.set(bodyInit.position[0], bodyInit.position[1] - 0.01 * e, bodyInit.position[2]);
-        handles.canBody.rotation.set(bodyInit.rotation[0], bodyInit.rotation[1], bodyInit.rotation[2]);
-    }
     if (handles.canTopRim && topRimInit) {
-        handles.canTopRim.position.set(topRimInit.position[0], topRimInit.position[1] + 0.036 * e, topRimInit.position[2]);
-        handles.canTopRim.rotation.set(topRimInit.rotation[0], topRimInit.rotation[1] + 0.2 * e, topRimInit.rotation[2]);
+        handles.canTopRim.position.set(topRimInit.position[0] + 0.010 * o, topRimInit.position[1] + 0.026 * o, topRimInit.position[2] - 0.008 * o);
+        handles.canTopRim.rotation.set(topRimInit.rotation[0] - 0.08 * o, topRimInit.rotation[1] + 0.06 * o, topRimInit.rotation[2] - 0.16 * o);
     }
+    const pullTabInit = handles.initialTransforms['Can_PullTab'];
     if (handles.canPullTab && pullTabInit) {
-        handles.canPullTab.position.set(pullTabInit.position[0], pullTabInit.position[1] + 0.062 * e, pullTabInit.position[2] - 0.008 * e);
-        handles.canPullTab.rotation.set(pullTabInit.rotation[0] - 0.28 * e, pullTabInit.rotation[1] + 0.14 * e, pullTabInit.rotation[2]);
+        handles.canPullTab.position.set(pullTabInit.position[0] + 0.010 * o, pullTabInit.position[1] + 0.030 * o, pullTabInit.position[2] - 0.008 * o);
+        handles.canPullTab.rotation.set(pullTabInit.rotation[0] - 0.14 * o, pullTabInit.rotation[1] + 0.06 * o, pullTabInit.rotation[2] - 0.16 * o);
     }
+    const clawInit = handles.initialTransforms['Can_ClawEmblem'];
     if (handles.canClawEmblem && clawInit) {
-        handles.canClawEmblem.position.set(clawInit.position[0], clawInit.position[1] + 0.004 * e, clawInit.position[2] + 0.026 * e);
-    }
-    if (handles.canCondensation && condInit) {
-        handles.canCondensation.position.set(condInit.position[0], condInit.position[1] - 0.01 * e, condInit.position[2]);
-        handles.canCondensation.scale.set(1, 1, 1);
+        handles.canClawEmblem.position.set(clawInit.position[0] + 0.008 * o, clawInit.position[1] + 0.018 * o, clawInit.position[2] + 0.006 * o);
+        handles.canClawEmblem.rotation.set(clawInit.rotation[0] - 0.06 * o, clawInit.rotation[1] + 0.05 * o, clawInit.rotation[2] - 0.12 * o);
     }
 }
-function createFiveEditionExplodedTrigger(triggerElement, handles, rootGroup, cameraGoal, viewportWidth, viewportHeight, editionCount, reducedMotion, canDriveScene, onEditionChange, onActiveChange) {
+function createFiveEditionExplodedTrigger(triggerElement, handles, fractureHandles, rootGroup, cameraGoal, viewportWidth, viewportHeight, editionCount, reducedMotion, canDriveScene, onEditionChange, onActiveChange) {
     const isMobile = viewportWidth < 640;
     const heroGoal = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$timelines$2f$productTimelines$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getCameraPresetGoal"])('three-quarter', viewportWidth, viewportHeight);
     let lastEdition = -1;
@@ -2267,16 +2377,26 @@ function createFiveEditionExplodedTrigger(triggerElement, handles, rootGroup, ca
         start: 'top top',
         end: 'bottom bottom',
         scrub: 0.75,
-        onEnter: ()=>onActiveChange(true),
-        onEnterBack: ()=>onActiveChange(true),
+        onEnter: ()=>{
+            sharedFractureState.active = true;
+            onActiveChange(true);
+        },
+        onEnterBack: ()=>{
+            sharedFractureState.active = true;
+            onActiveChange(true);
+        },
         onLeave: ()=>{
-            restoreAssembledTransforms(handles);
+            sharedFractureState.active = false;
+            restoreAssembledTransforms(handles, fractureHandles);
             __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$timelines$2f$productTimelines$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["sharedLightingRig"].rimScale = 1.0;
+            __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$timelines$2f$productTimelines$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["sharedLightingRig"].keyScale = 1.0;
             onActiveChange(false);
         },
         onLeaveBack: ()=>{
-            restoreAssembledTransforms(handles);
+            sharedFractureState.active = false;
+            restoreAssembledTransforms(handles, fractureHandles);
             __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$timelines$2f$productTimelines$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["sharedLightingRig"].rimScale = 1.0;
+            __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$timelines$2f$productTimelines$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["sharedLightingRig"].keyScale = 1.0;
             onActiveChange(false);
         },
         onUpdate: (self)=>{
@@ -2289,57 +2409,75 @@ function createFiveEditionExplodedTrigger(triggerElement, handles, rootGroup, ca
                 lastEdition = editionIndex;
                 onEditionChange(editionIndex);
             }
-            let e = 0;
-            let orbitY = -0.24;
+            let crack = 0;
+            let open = 0;
+            let burst = 0;
+            let orbitY = -0.22;
             let camZScale = 1.0;
             let camYOffset = 0.01;
             let rimBoost = 1.0;
-            if (localT < 0.14) {
-                // Stage A — Product Reveal (assembled, claw flush on body)
-                e = 0;
+            let keyScale = 1.0;
+            if (localT < 0.12) {
+                // Scene A — Intact Product
                 orbitY = -0.22;
-                camZScale = 1.0;
-            } else if (localT < 0.34) {
-                // Stage B — Progressive Separation
-                const t = (localT - 0.14) / 0.2;
-                e = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].parseEase('power2.out')(t);
-                orbitY = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(-0.22, -0.45, t);
-                camZScale = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(1.0, 1.28, t);
-                camYOffset = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(0.01, 0.04, t);
-                rimBoost = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(1.0, 1.3, t);
-            } else if (localT < 0.58) {
-                // Stage C — Fully Exploded Hold (all parts visible inside viewport)
-                e = 1.0;
-                orbitY = -0.45;
-                camZScale = 1.28;
-                camYOffset = 0.04;
-                rimBoost = 1.35;
-            } else if (localT < 0.78) {
-                // Stage D — Cinematic Showcase Orbit
-                const t = (localT - 0.58) / 0.2;
-                e = 1.0;
-                orbitY = reducedMotion ? -0.35 : __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(-0.45, 0.28, t);
-                camZScale = 1.28;
-                camYOffset = 0.04;
-                rimBoost = 1.3;
+            } else if (localT < 0.30) {
+                // Scene B — Crack Formation (close-up on central fracture)
+                const t = (localT - 0.12) / 0.18;
+                crack = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].parseEase('power2.out')(t);
+                orbitY = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(-0.22, -0.08, t);
+                camZScale = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(1.0, 0.86, t);
+                rimBoost = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(1.0, 1.25, t);
+            } else if (localT < 0.45) {
+                // Scene C — Metal Opening (two curved shells separate)
+                const t = (localT - 0.30) / 0.15;
+                crack = 1.0;
+                open = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].parseEase('power3.out')(t);
+                orbitY = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(-0.08, -0.34, t);
+                camZScale = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(0.86, 1.12, t);
+                camYOffset = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(0.01, 0.028, t);
+                rimBoost = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(1.25, 1.4, t);
+            } else if (localT < 0.68) {
+                // Scene D — Liquid Burst (emerges AFTER shell has opened)
+                const t = (localT - 0.45) / 0.23;
+                crack = 1.0;
+                open = 1.0;
+                burst = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].parseEase('power2.out')(t);
+                orbitY = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(-0.34, -0.44, t);
+                camZScale = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(1.12, 1.26, t);
+                camYOffset = 0.032;
+                rimBoost = 1.45;
+            } else if (localT < 0.88) {
+                // Scene E — Explosive Hero Hold
+                const t = (localT - 0.68) / 0.20;
+                crack = 1.0;
+                open = 1.0;
+                burst = 1.0;
+                orbitY = reducedMotion ? -0.32 : __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(-0.44, 0.22, t);
+                camZScale = 1.26;
+                camYOffset = 0.032;
+                rimBoost = 1.38;
             } else {
-                // Stage E — Exact Reassembly
-                const t = (localT - 0.78) / 0.22;
-                e = 1.0 - __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].parseEase('power3.inOut')(t);
-                orbitY = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(reducedMotion ? -0.35 : 0.28, -0.22, t);
-                camZScale = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(1.28, 1.0, t);
-                camYOffset = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(0.04, 0.01, t);
-                rimBoost = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(1.3, 1.0, t);
+                // Scene F — Completion & Transition
+                const t = (localT - 0.88) / 0.12;
+                crack = 1.0 - t;
+                open = 1.0 - __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].parseEase('power3.inOut')(t);
+                burst = 1.0 - __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].parseEase('power2.in')(t);
+                orbitY = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(reducedMotion ? -0.32 : 0.22, -0.22, t);
+                camZScale = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(1.26, 1.0, t);
+                camYOffset = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(0.032, 0.01, t);
+                rimBoost = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].utils.interpolate(1.38, 1.0, t);
+                keyScale = 1.0 - Math.sin(t * Math.PI) * 0.18;
             }
-            applyExplodedTransforms(handles, e, isMobile, reducedMotion);
+            applyFractureAndShellTransforms(handles, fractureHandles, crack, open, burst, isMobile, reducedMotion);
             rootGroup.rotation.y = orbitY;
             rootGroup.rotation.x = 0.04;
             cameraGoal.x = heroGoal.x * (isMobile ? 0.55 : 0.85);
             cameraGoal.y = heroGoal.y + camYOffset;
             cameraGoal.z = heroGoal.z * camZScale;
             cameraGoal.lookX = heroGoal.lookX;
-            cameraGoal.lookY = 0.012 * e;
+            cameraGoal.lookY = 0.008 * open;
             __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$timelines$2f$productTimelines$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["sharedLightingRig"].rimScale = rimBoost;
+            __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$timelines$2f$productTimelines$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["sharedLightingRig"].keyScale = keyScale;
         }
     });
 }

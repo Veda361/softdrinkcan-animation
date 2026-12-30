@@ -24,8 +24,13 @@ export const pandoraEdition: FlavourConfig = {
     backgroundColor: '#030712',
     fogColor: '#030712',
     fogDensity: 0.065,
+    floorColor: '#070c1a',
+    floorRoughness: 0.54,
+    particleColor: '#06b6d4',
+    particleOpacity: 0.34,
     lights: {
       key: { color: '#e0f2fe', intensity: 2.5, position: [2.4, 3.0, 2.8] },
+      fill: { color: '#bae6fd', intensity: 0.46 },
       rimLeft: { color: '#06b6d4', intensity: 4.0, position: [-3.0, 1.5, -2.0] },
       rimRight: { color: '#8b5cf6', intensity: 3.4, position: [3.0, 1.2, -2.2] },
       ambientFill: { color: '#67e8f9', intensity: 0.3 },

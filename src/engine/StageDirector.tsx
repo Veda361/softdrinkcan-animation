@@ -11,7 +11,6 @@ import { EnvironmentScene } from '@/scene/environments/EnvironmentScene';
 import { preloadAllFlavourTextures } from '@/scene/materials/canMaterials';
 import { sharedCameraGoal, sharedZoomState } from '@/engine/CameraRig';
 import { emitSoundCue } from '@/engine/soundHooks';
-import { createFiveEditionExplodedTrigger } from '@/timelines/explodedProductTimelines';
 import {
   playFlavourEnterTimeline,
   playFlavourExitTimeline,
@@ -29,7 +28,6 @@ export function StageDirector() {
   const commitPendingFlavour = useExperienceStore((s) => s.commitPendingFlavour);
   const setTransitionPhase = useExperienceStore((s) => s.setTransitionPhase);
   const setOpeningPlayed = useExperienceStore((s) => s.setOpeningPlayed);
-  const setActiveChapter = useExperienceStore((s) => s.setActiveChapter);
 
   const flavour = getFlavourById(activeFlavourId);
   const productRootRef = useRef<THREE.Group>(null);
@@ -158,53 +156,12 @@ export function StageDirector() {
     };
   }, [gl.domElement, openingPlayed, transitionPhase]);
 
-  // 4. Single Authoritative 5-Edition Scroll-Driven Exploded Showcase
+  // 4. Preload adjacent/all flavour textures once hero rig is ready (old 3D fracture disabled in favor of Phase 3.7 video)
   useEffect(() => {
-    const group = productRootRef.current;
-    const handles = rigHandlesRef.current;
-    if (!group || !handles || !rigReady || !openingPlayed || typeof document === 'undefined') {
-      return;
-    }
-
+    if (!rigReady || !openingPlayed) return;
     preloadAllFlavourTextures(FLAVOURS);
     sharedZoomState.factor = 1.0;
-
-    const explodedEl = document.getElementById('exploded-showcase-track');
-    if (!explodedEl) return;
-
-    const st = createFiveEditionExplodedTrigger(
-      explodedEl,
-      handles,
-      group,
-      sharedCameraGoal,
-      size.width,
-      size.height,
-      FLAVOURS.length,
-      reducedMotion,
-      () => !dragRef.current.isDragging,
-      (editionIdx) => {
-        setActiveChapter(editionIdx);
-        const targetFlavour = FLAVOURS[editionIdx];
-        if (!targetFlavour) return;
-        const s = useExperienceStore.getState();
-        if (s.activeFlavourId !== targetFlavour.id) {
-          useExperienceStore.setState({
-            activeFlavourId: targetFlavour.id,
-            pendingFlavourId: null,
-            transitionPhase: 'idle',
-          });
-          emitSoundCue('flavour-switch');
-        }
-      },
-      (active) => {
-        explodedScrollActiveRef.current = active;
-      }
-    );
-
-    return () => {
-      st.kill();
-    };
-  }, [rigReady, openingPlayed, reducedMotion, size.width, size.height, setActiveChapter]);
+  }, [rigReady, openingPlayed]);
 
   useEffect(() => {
     return () => {

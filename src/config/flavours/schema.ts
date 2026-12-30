@@ -43,8 +43,13 @@ export interface FlavourEnvironment {
   backgroundColor: string;
   fogColor: string;
   fogDensity: number;
+  floorColor: string;
+  floorRoughness: number;
+  particleColor: string;
+  particleOpacity: number;
   lights: {
     key: LightSpec;
+    fill: { color: string; intensity: number };
     rimLeft: LightSpec;
     rimRight: LightSpec;
     ambientFill: { color: string; intensity: number };
