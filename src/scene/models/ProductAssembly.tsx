@@ -12,6 +12,11 @@ import {
 } from '@/scene/materials/canMaterials';
 import { useExperienceStore } from '@/state/experienceStore';
 
+export interface ComponentTransform {
+  position: [number, number, number];
+  rotation: [number, number, number];
+}
+
 export interface CanRigHandles {
   canRoot: THREE.Object3D | null;
   canBody: THREE.Object3D | null;
@@ -19,6 +24,7 @@ export interface CanRigHandles {
   canPullTab: THREE.Object3D | null;
   canCondensation: THREE.Object3D | null;
   canClawEmblem: THREE.Object3D | null;
+  initialTransforms: Record<string, ComponentTransform>;
 }
 
 interface ModelErrorBoundaryProps {
@@ -80,13 +86,32 @@ function LoadedCanModel({
       }
     });
 
+    const canRoot = scene.getObjectByName('Can_Root') ?? scene;
+    const canBody = scene.getObjectByName('Can_Body') ?? null;
+    const canTopRim = scene.getObjectByName('Can_TopRim') ?? null;
+    const canPullTab = scene.getObjectByName('Can_PullTab') ?? null;
+    const canClawEmblem = scene.getObjectByName('Can_ClawEmblem') ?? null;
+
+    const initialTransforms: Record<string, ComponentTransform> = {};
+    [canBody, canTopRim, canPullTab, canCondensation, canClawEmblem].forEach(
+      (obj) => {
+        if (obj) {
+          initialTransforms[obj.name] = {
+            position: [obj.position.x, obj.position.y, obj.position.z],
+            rotation: [obj.rotation.x, obj.rotation.y, obj.rotation.z],
+          };
+        }
+      }
+    );
+
     return {
-      canRoot: scene.getObjectByName('Can_Root') ?? scene,
-      canBody: scene.getObjectByName('Can_Body') ?? null,
-      canTopRim: scene.getObjectByName('Can_TopRim') ?? null,
-      canPullTab: scene.getObjectByName('Can_PullTab') ?? null,
+      canRoot,
+      canBody,
+      canTopRim,
+      canPullTab,
       canCondensation,
-      canClawEmblem: scene.getObjectByName('Can_ClawEmblem') ?? null,
+      canClawEmblem,
+      initialTransforms,
     };
   }, [gltf.scene]);
 

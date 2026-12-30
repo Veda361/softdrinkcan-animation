@@ -4,7 +4,7 @@ export const ultraFantasyRubyRed: FlavourConfig = {
   id: 'ultra-fantasy-ruby-red',
   name: 'Ultra Fantasy Ruby Red',
   tagline: 'Ruby grapefruit & electric citrus in a satin finish.',
-  edition: 'Concept Edition',
+  edition: 'Ultra Series',
   assets: {
     canGlb: '/models/monster-master-can.glb',
     textures: {
@@ -48,7 +48,7 @@ export const ultraFantasyRubyRed: FlavourConfig = {
     primaryColor: '#ec4899',
     secondaryColor: '#f43f5e',
     textColor: '#fdf2f8',
-    badgeText: 'CONCEPT EDITION',
+    badgeText: 'ULTRA SERIES',
     nutritionHighlights: [
       { label: 'Volume', value: '500 ml' },
       { label: 'Finish', value: 'Satin' },

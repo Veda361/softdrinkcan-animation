@@ -1,36 +1,30 @@
 'use client';
 
-import { Suspense, useCallback, useEffect, useRef } from 'react';
-import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
 import gsap from 'gsap';
 import * as THREE from 'three';
-import { getFlavourById } from '@/config/flavours';
-import { getHotspotById } from '@/config/hotspots';
+import { FLAVOURS, getFlavourById } from '@/config/flavours';
 import { useExperienceStore } from '@/state/experienceStore';
 import { ProductAssembly, type CanRigHandles } from '@/scene/models/ProductAssembly';
 import { EnvironmentScene } from '@/scene/environments/EnvironmentScene';
-import { HotspotMarkers } from '@/scene/HotspotMarkers';
-import { sharedCameraGoal } from '@/engine/CameraRig';
+import { preloadAllFlavourTextures } from '@/scene/materials/canMaterials';
+import { sharedCameraGoal, sharedZoomState } from '@/engine/CameraRig';
+import { emitSoundCue } from '@/engine/soundHooks';
+import { createFiveEditionExplodedTrigger } from '@/timelines/explodedProductTimelines';
 import {
-  createScrollStoryTrigger,
-  getCameraPresetGoal,
-  playCameraPresetTimeline,
   playFlavourEnterTimeline,
   playFlavourExitTimeline,
   playOpeningSequenceTimeline,
-  playPullTabInteractionTimeline,
 } from '@/timelines/productTimelines';
 
 export function StageDirector() {
   const { size, gl } = useThree();
   const activeFlavourId = useExperienceStore((s) => s.activeFlavourId);
   const transitionPhase = useExperienceStore((s) => s.transitionPhase);
-  const activeHotspotId = useExperienceStore((s) => s.activeHotspotId);
   const reducedMotion = useExperienceStore((s) => s.reducedMotion);
   const assetStatus = useExperienceStore((s) => s.assetStatus);
   const openingPlayed = useExperienceStore((s) => s.openingPlayed);
-  const pullTabSignal = useExperienceStore((s) => s.pullTabSignal);
-  const resetViewSignal = useExperienceStore((s) => s.resetViewSignal);
 
   const commitPendingFlavour = useExperienceStore((s) => s.commitPendingFlavour);
   const setTransitionPhase = useExperienceStore((s) => s.setTransitionPhase);
@@ -40,11 +34,11 @@ export function StageDirector() {
   const flavour = getFlavourById(activeFlavourId);
   const productRootRef = useRef<THREE.Group>(null);
   const rigHandlesRef = useRef<CanRigHandles | null>(null);
-  const activeTimelineRef = useRef<gsap.core.Timeline | null>(null);
-  const pullTabTimelineRef = useRef<gsap.core.Timeline | null>(null);
-  const isPullTabBusyRef = useRef(false);
+  const [rigReady, setRigReady] = useState(false);
 
-  // Mutable 360° drag & inertia state (never stored in React state)
+  const activeTimelineRef = useRef<gsap.core.Timeline | null>(null);
+  const explodedScrollActiveRef = useRef(false);
+
   const dragRef = useRef({
     isDragging: false,
     lastX: 0,
@@ -55,13 +49,15 @@ export function StageDirector() {
 
   const handleRigReady = useCallback((handles: CanRigHandles) => {
     rigHandlesRef.current = handles;
+    setRigReady(true);
   }, []);
 
-  // 1. Cinematic 3-Scene Opening Reveal
+  // 1. 4-Scene Cinematic Opening Reveal
   useEffect(() => {
     const group = productRootRef.current;
     if (!group || assetStatus !== 'ready' || openingPlayed) return;
 
+    emitSoundCue('reveal-impact');
     activeTimelineRef.current?.kill();
     activeTimelineRef.current = playOpeningSequenceTimeline(
       group,
@@ -75,12 +71,13 @@ export function StageDirector() {
     );
   }, [assetStatus, openingPlayed, size.width, size.height, reducedMotion, setOpeningPlayed]);
 
-  // 2. Flavour exit -> swap -> enter GSAP choreography
+  // 2. Flavour exit -> swap -> enter choreography (for manual pill clicks)
   useEffect(() => {
     const group = productRootRef.current;
     if (!group || !openingPlayed) return;
 
     if (transitionPhase === 'exiting') {
+      emitSoundCue('flavour-switch');
       activeTimelineRef.current?.kill();
       activeTimelineRef.current = playFlavourExitTimeline(
         { rootGroup: group },
@@ -109,66 +106,7 @@ export function StageDirector() {
     setTransitionPhase,
   ]);
 
-  // 3. Pull-tab interaction
-  const triggerPullTabAnimation = useCallback(() => {
-    const pullTab = rigHandlesRef.current?.canPullTab;
-    if (!pullTab || isPullTabBusyRef.current) return;
-
-    isPullTabBusyRef.current = true;
-    pullTabTimelineRef.current?.kill();
-    pullTabTimelineRef.current = playPullTabInteractionTimeline(
-      pullTab,
-      reducedMotion,
-      () => {
-        isPullTabBusyRef.current = false;
-      }
-    );
-  }, [reducedMotion]);
-
-  useEffect(() => {
-    if (pullTabSignal > 0) {
-      triggerPullTabAnimation();
-    }
-  }, [pullTabSignal, triggerPullTabAnimation]);
-
-  // 4. Hotspot activation: orient Can_Root cleanly toward the inspection camera
-  useEffect(() => {
-    const group = productRootRef.current;
-    if (!group || !openingPlayed) return;
-    const hotspot = getHotspotById(activeHotspotId);
-    if (!hotspot) return;
-
-    dragRef.current.velocityY = 0;
-    dragRef.current.velocityX = 0;
-    gsap.to(group.rotation, {
-      x: 0.02,
-      y: hotspot.targetRotationY,
-      z: 0,
-      duration: reducedMotion ? 0.2 : 0.85,
-      ease: 'power3.inOut',
-    });
-  }, [activeHotspotId, openingPlayed, reducedMotion]);
-
-  // 5. Explicit Reset View action
-  useEffect(() => {
-    const group = productRootRef.current;
-    if (!group || resetViewSignal === 0) return;
-
-    dragRef.current.velocityY = 0;
-    dragRef.current.velocityX = 0;
-    const [rx, ry, rz] = flavour.motion.heroRotationOffset;
-    gsap.to(group.rotation, {
-      x: rx,
-      y: ry,
-      z: rz,
-      duration: reducedMotion ? 0.2 : 0.85,
-      ease: 'power3.inOut',
-    });
-    const heroGoal = getCameraPresetGoal('three-quarter', size.width, size.height);
-    playCameraPresetTimeline(sharedCameraGoal, heroGoal, reducedMotion);
-  }, [resetViewSignal, flavour.motion.heroRotationOffset, size.width, size.height, reducedMotion]);
-
-  // 6. 360° Pointer Drag (Mouse & Touch) on WebGL canvas
+  // 3. 360° Pointer Drag (Mouse & Touch)
   useEffect(() => {
     const dom = gl.domElement;
     dom.style.touchAction = 'pan-y';
@@ -220,50 +158,75 @@ export function StageDirector() {
     };
   }, [gl.domElement, openingPlayed, transitionPhase]);
 
-  // 7. Scroll-driven 6-chapter storytelling (paused while dragging or inspecting hotspot)
+  // 4. Single Authoritative 5-Edition Scroll-Driven Exploded Showcase
   useEffect(() => {
     const group = productRootRef.current;
-    if (!group || !openingPlayed || reducedMotion || typeof document === 'undefined') {
+    const handles = rigHandlesRef.current;
+    if (!group || !handles || !rigReady || !openingPlayed || typeof document === 'undefined') {
       return;
     }
-    const triggerEl = document.getElementById('scroll-story-track');
-    if (!triggerEl) return;
 
-    const st = createScrollStoryTrigger(
-      triggerEl,
+    preloadAllFlavourTextures(FLAVOURS);
+    sharedZoomState.factor = 1.0;
+
+    const explodedEl = document.getElementById('exploded-showcase-track');
+    if (!explodedEl) return;
+
+    const st = createFiveEditionExplodedTrigger(
+      explodedEl,
+      handles,
       group,
       sharedCameraGoal,
       size.width,
       size.height,
-      (chapter) => {
-        if (!dragRef.current.isDragging && !useExperienceStore.getState().activeHotspotId) {
-          setActiveChapter(chapter);
+      FLAVOURS.length,
+      reducedMotion,
+      () => !dragRef.current.isDragging,
+      (editionIdx) => {
+        setActiveChapter(editionIdx);
+        const targetFlavour = FLAVOURS[editionIdx];
+        if (!targetFlavour) return;
+        const s = useExperienceStore.getState();
+        if (s.activeFlavourId !== targetFlavour.id) {
+          useExperienceStore.setState({
+            activeFlavourId: targetFlavour.id,
+            pendingFlavourId: null,
+            transitionPhase: 'idle',
+          });
+          emitSoundCue('flavour-switch');
         }
+      },
+      (active) => {
+        explodedScrollActiveRef.current = active;
       }
     );
 
     return () => {
       st.kill();
     };
-  }, [openingPlayed, reducedMotion, size.width, size.height, setActiveChapter]);
+  }, [rigReady, openingPlayed, reducedMotion, size.width, size.height, setActiveChapter]);
 
   useEffect(() => {
     return () => {
       activeTimelineRef.current?.kill();
-      pullTabTimelineRef.current?.kill();
     };
   }, []);
 
-  // Inertial damping & subtle idle float
+  // Inertial damping & subtle idle float when not actively scrolling exploded view
   useFrame((state, delta) => {
     const group = productRootRef.current;
-    if (!group || !openingPlayed || transitionPhase !== 'idle') return;
+    if (!group || !openingPlayed || transitionPhase !== 'idle') {
+      return;
+    }
 
-    if (!dragRef.current.isDragging) {
+    if (!dragRef.current.isDragging && !explodedScrollActiveRef.current) {
       if (Math.abs(dragRef.current.velocityY) > 0.0001) {
         group.rotation.y += dragRef.current.velocityY;
         dragRef.current.velocityY *= Math.exp(-delta * 6.0);
+      } else if (!reducedMotion) {
+        group.rotation.y += delta * 0.04;
       }
+
       if (Math.abs(dragRef.current.velocityX) > 0.0001) {
         group.rotation.x = THREE.MathUtils.clamp(
           group.rotation.x + dragRef.current.velocityX,
@@ -274,30 +237,19 @@ export function StageDirector() {
       }
     }
 
-    if (!reducedMotion) {
+    if (!reducedMotion && !explodedScrollActiveRef.current) {
       const elapsed = state.clock.getElapsedTime();
       group.position.y = Math.sin(elapsed * 1.4) * flavour.motion.idleFloatY * 0.18;
     }
   });
 
-  const handlePointerClick = useCallback(
-    (e: ThreeEvent<MouseEvent>) => {
-      if (e.object.name === 'Can_PullTab') {
-        e.stopPropagation();
-        triggerPullTabAnimation();
-      }
-    },
-    [triggerPullTabAnimation]
-  );
-
   return (
     <>
       <EnvironmentScene environment={flavour.environment} />
 
-      <group ref={productRootRef} onClick={handlePointerClick}>
+      <group ref={productRootRef}>
         <Suspense fallback={null}>
           <ProductAssembly flavour={flavour} onRigReady={handleRigReady} />
-          <HotspotMarkers />
         </Suspense>
       </group>
     </>

@@ -1,11 +1,14 @@
 'use client';
 
 import { useEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
 import gsap from 'gsap';
 import * as THREE from 'three';
 import type { FlavourEnvironment } from '@/config/flavours/schema';
 import { useExperienceStore } from '@/state/experienceStore';
+import { sharedLightingRig } from '@/timelines/productTimelines';
+import { AtmosphericParticles } from './AtmosphericParticles';
 
 /**
  * Lightweight radial studio backdrop gradient (single draw call, zero postprocessing).
@@ -16,7 +19,7 @@ function StudioBackdrop({ accentColor }: { accentColor: string }) {
   const uniforms = useMemo(
     () => ({
       uAccent: { value: new THREE.Color(accentColor) },
-      uBase: { value: new THREE.Color('#07080b') },
+      uBase: { value: new THREE.Color('#050505') },
     }),
     []
   );
@@ -69,12 +72,54 @@ export function EnvironmentScene({
 }) {
   const qualityTier = useExperienceStore((s) => s.qualityTier);
   const keyRef = useRef<THREE.DirectionalLight>(null);
+  const fillRef = useRef<THREE.DirectionalLight>(null);
   const rimLeftRef = useRef<THREE.SpotLight>(null);
   const rimRightRef = useRef<THREE.SpotLight>(null);
   const ambientRef = useRef<THREE.AmbientLight>(null);
+  const bgRef = useRef<THREE.Color>(null);
+  const fogRef = useRef<THREE.FogExp2>(null);
+  const floorMatRef = useRef<THREE.MeshStandardMaterial>(null);
+
+  // Base intensities smoothly interpolated on flavour change
+  const baseIntensities = useRef({
+    key: environment.lights.key.intensity * 0.85,
+    rimLeft: environment.lights.rimLeft.intensity * 0.85,
+    rimRight: environment.lights.rimRight.intensity * 0.85,
+    ambient: environment.lights.ambientFill.intensity * 0.85,
+    rimLeftColor: new THREE.Color(environment.lights.rimLeft.color),
+  });
+  const electricGreen = useMemo(() => new THREE.Color('#95ff00'), []);
+  const scratchColor = useMemo(() => new THREE.Color(), []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Smoothly transition background, fog, and studio floor toward edition atmosphere
+      const bgTarget = new THREE.Color(environment.backgroundColor);
+      if (bgRef.current) {
+        gsap.to(bgRef.current, {
+          r: bgTarget.r,
+          g: bgTarget.g,
+          b: bgTarget.b,
+          duration: 0.85,
+        });
+      }
+      if (fogRef.current) {
+        gsap.to(fogRef.current.color, {
+          r: bgTarget.r,
+          g: bgTarget.g,
+          b: bgTarget.b,
+          duration: 0.85,
+        });
+      }
+      if (floorMatRef.current) {
+        const floorTarget = bgTarget.clone().offsetHSL(0, 0, 0.04);
+        gsap.to(floorMatRef.current.color, {
+          r: floorTarget.r,
+          g: floorTarget.g,
+          b: floorTarget.b,
+          duration: 0.85,
+        });
+      }
       if (keyRef.current) {
         const targetColor = new THREE.Color(environment.lights.key.color);
         gsap.to(keyRef.current.color, {
@@ -83,22 +128,22 @@ export function EnvironmentScene({
           b: targetColor.b,
           duration: 0.8,
         });
-        gsap.to(keyRef.current, {
-          intensity: environment.lights.key.intensity * 0.85,
+        gsap.to(baseIntensities.current, {
+          key: environment.lights.key.intensity * 0.85,
           duration: 0.8,
         });
       }
 
       if (rimLeftRef.current) {
         const targetColor = new THREE.Color(environment.lights.rimLeft.color);
-        gsap.to(rimLeftRef.current.color, {
+        gsap.to(baseIntensities.current.rimLeftColor, {
           r: targetColor.r,
           g: targetColor.g,
           b: targetColor.b,
           duration: 0.8,
         });
-        gsap.to(rimLeftRef.current, {
-          intensity: environment.lights.rimLeft.intensity * 0.85,
+        gsap.to(baseIntensities.current, {
+          rimLeft: environment.lights.rimLeft.intensity * 0.85,
           duration: 0.8,
         });
       }
@@ -111,8 +156,8 @@ export function EnvironmentScene({
           b: targetColor.b,
           duration: 0.8,
         });
-        gsap.to(rimRightRef.current, {
-          intensity: environment.lights.rimRight.intensity * 0.85,
+        gsap.to(baseIntensities.current, {
+          rimRight: environment.lights.rimRight.intensity * 0.85,
           duration: 0.8,
         });
       }
@@ -125,8 +170,8 @@ export function EnvironmentScene({
           b: targetColor.b,
           duration: 0.8,
         });
-        gsap.to(ambientRef.current, {
-          intensity: environment.lights.ambientFill.intensity * 0.85,
+        gsap.to(baseIntensities.current, {
+          ambient: environment.lights.ambientFill.intensity * 0.85,
           duration: 0.8,
         });
       }
@@ -135,12 +180,36 @@ export function EnvironmentScene({
     return () => ctx.revert();
   }, [environment]);
 
+  // Apply GSAP lighting choreography scales & green energy pulse without React re-renders
+  useFrame(() => {
+    if (keyRef.current) {
+      keyRef.current.intensity = baseIntensities.current.key * sharedLightingRig.keyScale;
+    }
+    if (fillRef.current) {
+      fillRef.current.intensity = 0.5 * sharedLightingRig.fillScale;
+    }
+    if (ambientRef.current) {
+      ambientRef.current.intensity = baseIntensities.current.ambient * sharedLightingRig.ambientScale;
+    }
+    if (rimLeftRef.current) {
+      rimLeftRef.current.intensity = baseIntensities.current.rimLeft * sharedLightingRig.rimScale;
+      scratchColor
+        .copy(baseIntensities.current.rimLeftColor)
+        .lerp(electricGreen, sharedLightingRig.greenEnergyPulse);
+      rimLeftRef.current.color.copy(scratchColor);
+    }
+    if (rimRightRef.current) {
+      rimRightRef.current.intensity = baseIntensities.current.rimRight * sharedLightingRig.rimScale;
+    }
+  });
+
   return (
     <>
-      <color attach="background" args={['#07080b']} />
-      <fogExp2 attach="fog" args={['#07080b', environment.fogDensity]} />
+      <color ref={bgRef} attach="background" args={['#050505']} />
+      <fogExp2 ref={fogRef} attach="fog" args={['#050505', environment.fogDensity]} />
 
       <StudioBackdrop accentColor={environment.backdropAccentColor} />
+      <AtmosphericParticles accentColor={environment.backdropAccentColor} />
 
       {/* Subtle studio floor positioned 1mm below can bottom rim (-0.084 m) */}
       <mesh
@@ -150,7 +219,8 @@ export function EnvironmentScene({
       >
         <circleGeometry args={[1.4, 48]} />
         <meshStandardMaterial
-          color="#0b0d12"
+          ref={floorMatRef}
+          color="#101010"
           roughness={0.58}
           metalness={0.18}
         />
@@ -177,6 +247,7 @@ export function EnvironmentScene({
 
       {/* Secondary Cool Fill Light */}
       <directionalLight
+        ref={fillRef}
         position={[-0.4, 0.15, 0.35]}
         color="#cbd5e1"
         intensity={0.5}

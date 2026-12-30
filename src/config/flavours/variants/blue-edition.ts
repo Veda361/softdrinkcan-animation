@@ -4,7 +4,7 @@ export const blueEdition: FlavourConfig = {
   id: 'blue-edition',
   name: 'Blue Edition',
   tagline: 'Blue raspberry & mandarin bioluminescent fusion.',
-  edition: 'Azure Concept',
+  edition: 'Blue Series',
   assets: {
     canGlb: '/models/monster-master-can.glb',
     textures: {
@@ -48,7 +48,7 @@ export const blueEdition: FlavourConfig = {
     primaryColor: '#22d3ee',
     secondaryColor: '#a855f7',
     textColor: '#ecfeff',
-    badgeText: 'AZURE CONCEPT',
+    badgeText: 'BLUE EDITION',
     nutritionHighlights: [
       { label: 'Volume', value: '500 ml' },
       { label: 'Finish', value: 'Metallic' },

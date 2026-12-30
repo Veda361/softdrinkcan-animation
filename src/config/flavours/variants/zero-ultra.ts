@@ -4,7 +4,7 @@ export const zeroUltra: FlavourConfig = {
   id: 'ultra-white',
   name: 'Ultra White',
   tagline: 'Crisp citrus in a brushed silver-white finish.',
-  edition: 'Concept Edition',
+  edition: 'Ultra Series',
   assets: {
     canGlb: '/models/monster-master-can.glb',
     textures: {
@@ -48,7 +48,7 @@ export const zeroUltra: FlavourConfig = {
     primaryColor: '#e2e8f0',
     secondaryColor: '#38bdf8',
     textColor: '#f8fafc',
-    badgeText: 'CONCEPT EDITION',
+    badgeText: 'ULTRA SERIES',
     nutritionHighlights: [
       { label: 'Volume', value: '500 ml' },
       { label: 'Finish', value: 'Silver' },

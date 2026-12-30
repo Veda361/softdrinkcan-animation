@@ -1,8 +1,10 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { BrandNav } from './BrandNav';
 import { ExperienceHUD } from './ExperienceHUD';
 import { Preloader } from './Preloader';
+import { ScrollStorySections } from './ScrollStorySections';
 
 const ExperienceCanvas = dynamic(
   () => import('@/engine/ExperienceCanvas').then((m) => m.ExperienceCanvas),
@@ -19,6 +21,7 @@ const ExperienceCanvas = dynamic(
 export function ExperienceStage() {
   return (
     <>
+      <BrandNav />
       <div className="stage-shell">
         <div className="canvas-layer">
           <ExperienceCanvas />
@@ -26,8 +29,7 @@ export function ExperienceStage() {
         <ExperienceHUD />
         <Preloader />
       </div>
-      {/* ScrollTrigger 6-chapter storytelling track */}
-      <div id="scroll-story-track" className="scroll-story-track" aria-hidden="true" />
+      <ScrollStorySections />
     </>
   );
 }

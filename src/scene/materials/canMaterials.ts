@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import type { FlavourAssets, FlavourMaterials } from '@/config/flavours/schema';
+import type { FlavourAssets, FlavourConfig, FlavourMaterials } from '@/config/flavours/schema';
 
 const textureLoader = new THREE.TextureLoader();
 const texturePromiseCache = new Map<string, Promise<THREE.Texture>>();
@@ -58,6 +58,10 @@ export function preloadFlavourTextures(assets?: FlavourAssets): void {
   if (clawAlbedo) void loadGltfTexture(clawAlbedo, THREE.SRGBColorSpace, { anisotropy: 4 });
 }
 
+export function preloadAllFlavourTextures(flavours: FlavourConfig[]): void {
+  flavours.forEach((f) => preloadFlavourTextures(f.assets));
+}
+
 /**
  * Disposes all cached GPU textures when the WebGL stage unmounts.
  */
@@ -93,12 +97,13 @@ export async function applyFlavourMaterialOverrides(
     ]);
     if (cancelled()) return;
     metalMat.color.set('#ffffff');
-    metalMat.metalness = 0.94;
+    metalMat.metalness = 0.9;
     metalMat.roughness = 1.0;
+    metalMat.envMapIntensity = 1.15;
     metalMat.map = alb;
     metalMat.roughnessMap = rgh;
     metalMat.normalMap = nrm;
-    metalMat.normalScale.set(0.25, 0.25);
+    metalMat.normalScale.set(0.3, 0.3);
     metalMat.userData.sharedInitialized = true;
     metalMat.needsUpdate = true;
   }
@@ -146,6 +151,7 @@ export async function applyFlavourMaterialOverrides(
     if (cancelled()) return;
 
     labelMat.color.set('#ffffff');
+    labelMat.envMapIntensity = 0.95;
     labelMat.map = alb;
     if (mr) {
       labelMat.metalness = 1.0;
@@ -157,7 +163,7 @@ export async function applyFlavourMaterialOverrides(
       labelMat.roughness = spec.roughness;
     }
     labelMat.normalMap = nrm;
-    labelMat.normalScale.set(0.25, 0.25);
+    labelMat.normalScale.set(0.3, 0.3);
     labelMat.needsUpdate = true;
   }
 
@@ -173,13 +179,14 @@ export async function applyFlavourMaterialOverrides(
     ]);
     if (cancelled()) return;
 
-    clawMat.metalness = spec.metalness;
+    clawMat.metalness = Math.min(spec.metalness, 0.55);
     clawMat.roughness = 1.0;
+    clawMat.envMapIntensity = 1.05;
     clawMat.emissive.set(spec.clawAccentColor);
     clawMat.emissiveIntensity = spec.clawEmissiveIntensity;
     clawMat.roughnessMap = clawRgh;
     clawMat.normalMap = clawNrm;
-    clawMat.normalScale.set(0.25, 0.25);
+    clawMat.normalScale.set(0.3, 0.3);
     if (clawAlb) {
       clawMat.color.set('#ffffff');
       clawMat.map = clawAlb;

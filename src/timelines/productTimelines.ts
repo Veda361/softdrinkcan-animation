@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type * as THREE from 'three';
 import type { FlavourMotion } from '@/config/flavours/schema';
 import type { CameraPreset } from '@/state/experienceStore';
+import type { CanRigHandles } from '@/scene/models/ProductAssembly';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -19,6 +20,22 @@ export interface CameraGoalState {
   lookX: number;
   lookY: number;
 }
+
+export interface LightingChoreoState {
+  keyScale: number;
+  fillScale: number;
+  rimScale: number;
+  ambientScale: number;
+  greenEnergyPulse: number;
+}
+
+export const sharedLightingRig: LightingChoreoState = {
+  keyScale: 1,
+  fillScale: 1,
+  rimScale: 1,
+  ambientScale: 1,
+  greenEnergyPulse: 0,
+};
 
 export function getCameraPresetGoal(
   preset: CameraPreset,
@@ -54,11 +71,19 @@ export function getCameraPresetGoal(
         lookX: editorialOffsetX,
         lookY: 0.0,
       };
+    case 'back':
+      return {
+        x: editorialOffsetX,
+        y: 0.02,
+        z: -baseDist,
+        lookX: editorialOffsetX,
+        lookY: 0.0,
+      };
     case 'macro':
       return {
         x: 0.032,
         y: 0.042,
-        z: 0.165,
+        z: viewportWidth < 640 ? 0.21 : 0.165,
         lookX: 0.0,
         lookY: 0.028,
       };
@@ -75,10 +100,11 @@ export function getCameraPresetGoal(
 }
 
 /**
- * 3-Scene Cinematic Opening Sequence:
- * Scene A — Dark Reveal (rim silhouette)
- * Scene B — Product Introduction (front claw & flavour reveal)
- * Scene C — Hero Presentation (three-quarter aluminium reflection settle)
+ * 4-Scene Cinematic Hero Reveal:
+ * Scene A — Darkness (near-black studio, silhouette rise)
+ * Scene B — Energy Introduction (#95FF00 rim surge)
+ * Scene C — Product Reveal (push-in & claw/label reveal)
+ * Scene D — Hero Presentation (three-quarter settle)
  */
 export function playOpeningSequenceTimeline(
   rootGroup: THREE.Group,
@@ -97,35 +123,56 @@ export function playOpeningSequenceTimeline(
     rootGroup.rotation.set(0.04, -0.2, 0.02);
     rootGroup.scale.set(1, 1, 1);
     Object.assign(cameraGoal, heroGoal);
+    sharedLightingRig.keyScale = 1;
+    sharedLightingRig.fillScale = 1;
+    sharedLightingRig.rimScale = 1;
+    sharedLightingRig.ambientScale = 1;
+    sharedLightingRig.greenEnergyPulse = 0;
     return tl;
   }
 
-  // Initial dark-reveal pose
-  rootGroup.position.set(0, -0.04, 0);
-  rootGroup.rotation.set(0.08, -Math.PI * 0.65, 0.04);
-  rootGroup.scale.set(0.92, 0.92, 0.92);
-  cameraGoal.x = frontGoal.x - 0.08;
-  cameraGoal.y = 0.08;
-  cameraGoal.z = frontGoal.z * 1.28;
+  // Scene A: Darkness
+  rootGroup.position.set(0, -0.045, 0);
+  rootGroup.rotation.set(0.08, -Math.PI * 0.72, 0.04);
+  rootGroup.scale.set(0.9, 0.9, 0.9);
+  cameraGoal.x = frontGoal.x - 0.1;
+  cameraGoal.y = 0.09;
+  cameraGoal.z = frontGoal.z * 1.32;
   cameraGoal.lookX = frontGoal.lookX;
   cameraGoal.lookY = 0.0;
 
-  // Scene A: Dark Reveal -> rim silhouette rise
-  tl.to(rootGroup.position, { y: 0, duration: 1.0, ease: 'power2.out' })
-    .to(rootGroup.scale, { x: 1, y: 1, z: 1, duration: 1.0, ease: 'power2.out' }, '<')
+  sharedLightingRig.keyScale = 0.04;
+  sharedLightingRig.fillScale = 0.05;
+  sharedLightingRig.rimScale = 0.25;
+  sharedLightingRig.ambientScale = 0.08;
+  sharedLightingRig.greenEnergyPulse = 0.0;
+
+  // Scene A -> Scene B: Energy Introduction
+  tl.to(rootGroup.position, { y: -0.01, duration: 0.85, ease: 'power2.out' })
+    .to(rootGroup.scale, { x: 0.97, y: 0.97, z: 0.97, duration: 0.85, ease: 'power2.out' }, '<')
     .to(
-      cameraGoal,
-      { z: frontGoal.z * 1.08, y: 0.025, duration: 1.0, ease: 'power2.out' },
+      sharedLightingRig,
+      {
+        rimScale: 1.65,
+        greenEnergyPulse: 1.0,
+        duration: 0.9,
+        ease: 'power2.inOut',
+      },
       '<'
     )
-    // Scene B: Product Introduction -> front claw & label reveal
-    .to(rootGroup.rotation, {
-      x: 0.04,
-      y: -0.06,
-      z: 0.01,
-      duration: 1.15,
-      ease: 'power3.inOut',
-    })
+    .to(
+      cameraGoal,
+      { z: frontGoal.z * 1.12, y: 0.035, duration: 0.9, ease: 'power2.out' },
+      '<'
+    )
+    // Scene C: Product Reveal -> camera push-in & front claw/branding illumination
+    .to(rootGroup.position, { y: 0, duration: 1.1, ease: 'power3.inOut' })
+    .to(rootGroup.scale, { x: 1, y: 1, z: 1, duration: 1.1, ease: 'power3.inOut' }, '<')
+    .to(
+      rootGroup.rotation,
+      { x: 0.04, y: -0.04, z: 0.01, duration: 1.15, ease: 'power3.inOut' },
+      '<'
+    )
     .to(
       cameraGoal,
       {
@@ -137,7 +184,18 @@ export function playOpeningSequenceTimeline(
       },
       '<'
     )
-    // Scene C: Hero Presentation -> three-quarter settle
+    .to(
+      sharedLightingRig,
+      {
+        keyScale: 1.0,
+        fillScale: 1.0,
+        ambientScale: 1.0,
+        duration: 1.0,
+        ease: 'power2.out',
+      },
+      '<'
+    )
+    // Scene D: Hero Presentation -> settle into three-quarter hero composition
     .to(rootGroup.rotation, {
       x: 0.05,
       y: -0.22,
@@ -157,14 +215,172 @@ export function playOpeningSequenceTimeline(
         ease: 'power2.inOut',
       },
       '<'
+    )
+    .to(
+      sharedLightingRig,
+      {
+        rimScale: 1.0,
+        greenEnergyPulse: 0.0,
+        duration: 0.9,
+        ease: 'power2.out',
+      },
+      '<'
     );
 
   return tl;
 }
 
 /**
- * Smooth GSAP camera preset transition (front, three-quarter, side, macro).
+ * Exploded / Assembly Cinematography using real CanRigHandles and stored
+ * initialTransforms, restoring the exact assembled state on completion.
  */
+export function playAssemblyShowcaseTimeline(
+  handles: CanRigHandles,
+  rootGroup: THREE.Group,
+  cameraGoal: CameraGoalState,
+  viewportWidth: number,
+  viewportHeight: number,
+  reducedMotion: boolean,
+  onComplete: () => void
+): gsap.core.Timeline {
+  const tl = gsap.timeline({ onComplete });
+  const heroGoal = getCameraPresetGoal('three-quarter', viewportWidth, viewportHeight);
+
+  if (reducedMotion) {
+    return tl;
+  }
+
+  const topRimInit = handles.initialTransforms['Can_TopRim'];
+  const pullTabInit = handles.initialTransforms['Can_PullTab'];
+  const clawInit = handles.initialTransforms['Can_ClawEmblem'];
+
+  // 1. Move camera closer & orient for 3/4 assembly inspection
+  tl.to(cameraGoal, {
+    x: heroGoal.x * 0.85,
+    y: 0.065,
+    z: heroGoal.z * 0.92,
+    lookX: heroGoal.lookX,
+    lookY: 0.015,
+    duration: 0.7,
+    ease: 'power3.inOut',
+  }).to(
+    rootGroup.rotation,
+    { x: 0.06, y: -0.35, z: 0.0, duration: 0.7, ease: 'power3.inOut' },
+    '<'
+  );
+
+  // 2. Separate components along controlled axes without intersecting
+  if (handles.canTopRim && topRimInit) {
+    tl.to(
+      handles.canTopRim.position,
+      { y: topRimInit.position[1] + 0.032, duration: 0.85, ease: 'power3.out' },
+      '<'
+    );
+  }
+  if (handles.canPullTab && pullTabInit) {
+    tl.to(
+      handles.canPullTab.position,
+      { y: pullTabInit.position[1] + 0.052, duration: 0.85, ease: 'power3.out' },
+      '<'
+    ).to(
+      handles.canPullTab.rotation,
+      { x: pullTabInit.rotation[0] - 0.18, duration: 0.85, ease: 'power3.out' },
+      '<'
+    );
+  }
+  if (handles.canClawEmblem && clawInit) {
+    tl.to(
+      handles.canClawEmblem.position,
+      { z: clawInit.position[2] + 0.022, duration: 0.85, ease: 'power3.out' },
+      '<'
+    );
+  }
+
+  // 3. Subtle inspection orbit & rim boost
+  tl.to(
+    sharedLightingRig,
+    { rimScale: 1.35, greenEnergyPulse: 0.45, duration: 0.8, ease: 'sine.inOut' },
+    '<'
+  ).to(rootGroup.rotation, {
+    y: 0.25,
+    duration: 1.4,
+    ease: 'sine.inOut',
+  });
+
+  // 4. Reassemble cleanly back to exact stored initialTransforms
+  if (handles.canTopRim && topRimInit) {
+    tl.to(handles.canTopRim.position, {
+      x: topRimInit.position[0],
+      y: topRimInit.position[1],
+      z: topRimInit.position[2],
+      duration: 0.75,
+      ease: 'power3.inOut',
+    });
+  }
+  if (handles.canPullTab && pullTabInit) {
+    tl.to(
+      handles.canPullTab.position,
+      {
+        x: pullTabInit.position[0],
+        y: pullTabInit.position[1],
+        z: pullTabInit.position[2],
+        duration: 0.75,
+        ease: 'power3.inOut',
+      },
+      '<'
+    ).to(
+      handles.canPullTab.rotation,
+      {
+        x: pullTabInit.rotation[0],
+        y: pullTabInit.rotation[1],
+        z: pullTabInit.rotation[2],
+        duration: 0.75,
+        ease: 'power3.inOut',
+      },
+      '<'
+    );
+  }
+  if (handles.canClawEmblem && clawInit) {
+    tl.to(
+      handles.canClawEmblem.position,
+      {
+        x: clawInit.position[0],
+        y: clawInit.position[1],
+        z: clawInit.position[2],
+        duration: 0.75,
+        ease: 'power3.inOut',
+      },
+      '<'
+    );
+  }
+
+  tl.to(
+    cameraGoal,
+    {
+      x: heroGoal.x,
+      y: heroGoal.y,
+      z: heroGoal.z,
+      lookX: heroGoal.lookX,
+      lookY: heroGoal.lookY,
+      duration: 0.8,
+      ease: 'power3.inOut',
+    },
+    '<'
+  )
+    .to(
+      rootGroup.rotation,
+      { x: 0.05, y: -0.22, z: 0.02, duration: 0.8, ease: 'power3.inOut' },
+      '<'
+    )
+    .to(
+      sharedLightingRig,
+      { rimScale: 1.0, greenEnergyPulse: 0.0, duration: 0.7, ease: 'power2.out' },
+      '<'
+    );
+
+  return tl;
+}
+
 export function playCameraPresetTimeline(
   cameraGoal: CameraGoalState,
   target: CameraGoalState,
@@ -181,9 +397,6 @@ export function playCameraPresetTimeline(
   });
 }
 
-/**
- * Restrained interactive pull-tab lift around its Blender local hinge pivot.
- */
 export function playPullTabInteractionTimeline(
   pullTab: THREE.Object3D,
   reducedMotion: boolean,
@@ -196,15 +409,12 @@ export function playPullTabInteractionTimeline(
     return tl;
   }
 
-  tl.to(pullTab.rotation, { x: -0.28, duration: 0.26, ease: 'power2.out' })
-    .to(pullTab.rotation, { x: -0.24, duration: 0.32, ease: 'sine.inOut' })
+  tl.to(pullTab.rotation, { x: -0.28, duration: 0.24, ease: 'power2.out' })
+    .to(pullTab.rotation, { x: -0.23, duration: 0.3, ease: 'sine.inOut' })
     .to(pullTab.rotation, { x: 0, duration: 0.42, ease: 'power2.inOut' });
   return tl;
 }
 
-/**
- * Plays the exit choreography before swapping the active flavour.
- */
 export function playFlavourExitTimeline(
   targets: ProductTimelineTargets,
   reducedMotion: boolean,
@@ -217,22 +427,22 @@ export function playFlavourExitTimeline(
       x: 0.94,
       y: 0.94,
       z: 0.94,
-      duration: 0.22,
+      duration: 0.2,
       ease: 'power2.in',
     });
     return tl;
   }
 
   tl.to(targets.rootGroup.position, {
-    y: -0.06,
-    duration: 0.34,
+    y: -0.05,
+    duration: 0.32,
     ease: 'power2.in',
   })
     .to(
       targets.rootGroup.rotation,
       {
-        y: targets.rootGroup.rotation.y + Math.PI * 0.55,
-        duration: 0.38,
+        y: targets.rootGroup.rotation.y + Math.PI * 0.5,
+        duration: 0.35,
         ease: 'power2.in',
       },
       '<'
@@ -240,21 +450,23 @@ export function playFlavourExitTimeline(
     .to(
       targets.rootGroup.scale,
       {
-        x: 0.85,
-        y: 0.85,
-        z: 0.85,
-        duration: 0.34,
+        x: 0.86,
+        y: 0.86,
+        z: 0.86,
+        duration: 0.32,
         ease: 'power2.in',
       },
+      '<'
+    )
+    .to(
+      sharedLightingRig,
+      { rimScale: 1.4, duration: 0.32, ease: 'power2.in' },
       '<'
     );
 
   return tl;
 }
 
-/**
- * Plays the hero entrance choreography for a newly mounted flavour.
- */
 export function playFlavourEnterTimeline(
   targets: ProductTimelineTargets,
   motion: FlavourMotion,
@@ -275,9 +487,9 @@ export function playFlavourEnterTimeline(
     return tl;
   }
 
-  targets.rootGroup.position.set(0, 0.08, 0);
-  targets.rootGroup.rotation.set(rx, ry - Math.PI * 0.65, rz);
-  targets.rootGroup.scale.set(0.85, 0.85, 0.85);
+  targets.rootGroup.position.set(0, 0.07, 0);
+  targets.rootGroup.rotation.set(rx, ry - Math.PI * 0.6, rz);
+  targets.rootGroup.scale.set(0.86, 0.86, 0.86);
 
   tl.to(targets.rootGroup.position, {
     y: 0,
@@ -305,14 +517,19 @@ export function playFlavourEnterTimeline(
         ease: motion.enterEase,
       },
       '<'
+    )
+    .to(
+      sharedLightingRig,
+      { rimScale: 1.0, duration: motion.enterDuration * 0.8, ease: 'power2.out' },
+      '<'
     );
 
   return tl;
 }
 
 /**
- * 6-Chapter Scroll-Driven Storytelling Choreography via GSAP ScrollTrigger.
- * Mutates Three.js refs directly without triggering React state updates per frame.
+ * 6-Chapter Scroll-Driven Storytelling Choreography.
+ * Gives each chapter its own camera angle, macro detail pass, and lighting profile.
  */
 export function createScrollStoryTrigger(
   triggerElement: HTMLElement,
@@ -320,12 +537,14 @@ export function createScrollStoryTrigger(
   cameraGoal: CameraGoalState,
   viewportWidth: number,
   viewportHeight: number,
+  canUpdateCamera: () => boolean,
   onChapterChange: (chapter: number) => void
 ): ScrollTrigger {
   const front = getCameraPresetGoal('front', viewportWidth, viewportHeight);
   const macro = getCameraPresetGoal('macro', viewportWidth, viewportHeight);
   const side = getCameraPresetGoal('side', viewportWidth, viewportHeight);
   const hero = getCameraPresetGoal('three-quarter', viewportWidth, viewportHeight);
+  const isMobile = viewportWidth < 640;
 
   let lastChapter = -1;
 
@@ -333,7 +552,7 @@ export function createScrollStoryTrigger(
     trigger: triggerElement,
     start: 'top top',
     end: 'bottom bottom',
-    scrub: 0.8,
+    scrub: 0.85,
     onUpdate: (self) => {
       const p = self.progress;
       const chapter = Math.min(5, Math.floor(p * 6));
@@ -342,40 +561,61 @@ export function createScrollStoryTrigger(
         onChapterChange(chapter);
       }
 
-      // Smoothly interpolate rotation and camera across 6 chapters
-      if (p < 0.2) {
-        // 1. Hero reveal -> 2. Claw close-up
-        const t = p / 0.2;
+      if (!canUpdateCamera()) return;
+
+      if (p < 0.16) {
+        // Chapter 1: Showcase — dramatic push-in
+        const t = p / 0.16;
+        cameraGoal.x = gsap.utils.interpolate(hero.x, front.x, t);
+        cameraGoal.y = gsap.utils.interpolate(hero.y, front.y, t);
+        cameraGoal.z = gsap.utils.interpolate(hero.z, front.z, t);
+        cameraGoal.lookX = gsap.utils.interpolate(hero.lookX, front.lookX, t);
+        cameraGoal.lookY = 0;
+        rootGroup.rotation.y = gsap.utils.interpolate(-0.22, -0.05, t);
+        sharedLightingRig.rimScale = gsap.utils.interpolate(1.0, 1.15, t);
+      } else if (p < 0.32) {
+        // Chapter 2: Craft — approach claw emblem & upper rim
+        const t = (p - 0.16) / 0.16;
         cameraGoal.x = gsap.utils.interpolate(front.x, macro.x, t);
         cameraGoal.y = gsap.utils.interpolate(front.y, macro.y, t);
-        cameraGoal.z = gsap.utils.interpolate(front.z, macro.z, t);
+        cameraGoal.z = gsap.utils.interpolate(front.z, isMobile ? macro.z * 1.12 : macro.z, t);
         cameraGoal.lookX = gsap.utils.interpolate(front.lookX, macro.lookX, t);
-        cameraGoal.lookY = gsap.utils.interpolate(front.lookY, macro.lookY, t);
-        rootGroup.rotation.y = gsap.utils.interpolate(-0.1, 0.0, t);
-      } else if (p < 0.4) {
-        // 3. Aluminium & condensation side detail
-        const t = (p - 0.2) / 0.2;
+        cameraGoal.lookY = gsap.utils.interpolate(0, macro.lookY, t);
+        rootGroup.rotation.y = gsap.utils.interpolate(-0.05, 0.04, t);
+      } else if (p < 0.48) {
+        // Chapter 3: Tactile Finish — side macro pass across shoulder & condensation
+        const t = (p - 0.32) / 0.16;
         cameraGoal.x = gsap.utils.interpolate(macro.x, side.x, t);
         cameraGoal.y = gsap.utils.interpolate(macro.y, side.y, t);
         cameraGoal.z = gsap.utils.interpolate(macro.z, side.z, t);
         cameraGoal.lookX = gsap.utils.interpolate(macro.lookX, side.lookX, t);
-        cameraGoal.lookY = gsap.utils.interpolate(macro.lookY, side.lookY, t);
-      } else if (p < 0.7) {
-        // 4. Full product rotation showcase
-        const t = (p - 0.4) / 0.3;
+        cameraGoal.lookY = gsap.utils.interpolate(macro.lookY, 0, t);
+        sharedLightingRig.rimScale = gsap.utils.interpolate(1.15, 1.35, t);
+      } else if (p < 0.68) {
+        // Chapter 4: 360° Architecture — full controlled 360° product rotation
+        const t = (p - 0.48) / 0.2;
         cameraGoal.x = gsap.utils.interpolate(side.x, front.x, t);
-        cameraGoal.y = gsap.utils.interpolate(side.y, front.y, t);
+        cameraGoal.y = gsap.utils.interpolate(side.y, front.y + 0.02, t);
         cameraGoal.z = gsap.utils.interpolate(side.z, front.z, t);
         rootGroup.rotation.y = t * Math.PI * 2.0;
+      } else if (p < 0.84) {
+        // Chapter 5: Five Editions — product-centered presentation
+        const t = (p - 0.68) / 0.16;
+        cameraGoal.x = gsap.utils.interpolate(front.x, hero.x * 0.75, t);
+        cameraGoal.y = gsap.utils.interpolate(front.y + 0.02, hero.y, t);
+        cameraGoal.z = gsap.utils.interpolate(front.z, front.z * 0.96, t);
+        rootGroup.rotation.y = gsap.utils.interpolate(0.0, -0.18, t);
+        sharedLightingRig.rimScale = gsap.utils.interpolate(1.35, 1.1, t);
       } else {
-        // 5. Flavour exploration -> 6. Final hero presentation
-        const t = (p - 0.7) / 0.3;
-        cameraGoal.x = gsap.utils.interpolate(front.x, hero.x, t);
-        cameraGoal.y = gsap.utils.interpolate(front.y, hero.y, t);
-        cameraGoal.z = gsap.utils.interpolate(front.z, hero.z, t);
-        cameraGoal.lookX = gsap.utils.interpolate(front.lookX, hero.lookX, t);
-        cameraGoal.lookY = gsap.utils.interpolate(front.lookY, hero.lookY, t);
-        rootGroup.rotation.y = gsap.utils.interpolate(0.0, -0.22, t);
+        // Chapter 6: Interactive Explorer — settle into hero composition
+        const t = (p - 0.84) / 0.16;
+        cameraGoal.x = gsap.utils.interpolate(hero.x * 0.75, hero.x, t);
+        cameraGoal.y = hero.y;
+        cameraGoal.z = gsap.utils.interpolate(front.z * 0.96, hero.z, t);
+        cameraGoal.lookX = hero.lookX;
+        cameraGoal.lookY = 0;
+        rootGroup.rotation.y = gsap.utils.interpolate(-0.18, -0.22, t);
+        sharedLightingRig.rimScale = gsap.utils.interpolate(1.1, 1.0, t);
       }
     },
   });

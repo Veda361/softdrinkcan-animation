@@ -4,7 +4,7 @@ export const originalGreen: FlavourConfig = {
   id: 'original-green',
   name: 'Original Green',
   tagline: 'High-voltage citrus on satin-black aluminium.',
-  edition: 'Classic Concept',
+  edition: 'Original Series',
   assets: {
     canGlb: '/models/monster-master-can.glb',
     textures: {
@@ -48,7 +48,7 @@ export const originalGreen: FlavourConfig = {
     primaryColor: '#22c55e',
     secondaryColor: '#4ade80',
     textColor: '#f0fdf4',
-    badgeText: 'CLASSIC CONCEPT',
+    badgeText: 'ORIGINAL',
     nutritionHighlights: [
       { label: 'Volume', value: '500 ml' },
       { label: 'Finish', value: 'Satin' },

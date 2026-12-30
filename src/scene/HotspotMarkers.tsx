@@ -3,6 +3,7 @@
 import { Html } from '@react-three/drei';
 import { PRODUCT_HOTSPOTS } from '@/config/hotspots';
 import { useExperienceStore } from '@/state/experienceStore';
+import { emitSoundCue } from '@/engine/soundHooks';
 
 export function HotspotMarkers() {
   const activeHotspotId = useExperienceStore((s) => s.activeHotspotId);
@@ -30,9 +31,11 @@ export function HotspotMarkers() {
               aria-pressed={isActive}
               onClick={(e) => {
                 e.stopPropagation();
+                emitSoundCue('hotspot-select');
                 selectHotspot(isActive ? null : spot.id);
               }}
             >
+              <span className="hotspot-pulse" aria-hidden="true" />
               <span className="hotspot-index">{idx + 1}</span>
             </button>
           </Html>

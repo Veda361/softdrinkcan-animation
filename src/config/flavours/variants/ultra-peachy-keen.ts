@@ -4,7 +4,7 @@ export const ultraPeachyKeen: FlavourConfig = {
   id: 'ultra-peachy-keen',
   name: 'Ultra Peachy Keen',
   tagline: 'Sun-ripened peach energy with crisp finish.',
-  edition: 'Concept Edition',
+  edition: 'Ultra Series',
   assets: {
     canGlb: '/models/monster-master-can.glb',
     textures: {
@@ -48,7 +48,7 @@ export const ultraPeachyKeen: FlavourConfig = {
     primaryColor: '#fb923c',
     secondaryColor: '#fdba74',
     textColor: '#fff7ed',
-    badgeText: 'CONCEPT EDITION',
+    badgeText: 'ULTRA SERIES',
     nutritionHighlights: [
       { label: 'Volume', value: '500 ml' },
       { label: 'Finish', value: 'Matte' },
