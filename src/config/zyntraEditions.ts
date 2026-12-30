@@ -196,8 +196,9 @@ export const ZYNTRA_EDITIONS: ZyntraEditionConfig[] = [
       kicker: 'EDITION 02 / BLACKCURRANT + DARK GRAPE',
       heading: 'BLACKOUT',
       subhead: 'MATTE BLACK · SILVER · DARK GRAPE',
-      ctaLabel: 'EXPLORE EDITIONS',
-      ctaTargetId: 'cinematic-video-showcase',
+      ctaLabel: 'RETURN TO ORIGINAL',
+      ctaTargetId: 'zyntra-edition-original',
     },
   },
 ];
+

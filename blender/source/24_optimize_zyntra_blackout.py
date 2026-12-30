@@ -59,3 +59,4 @@ out_mp4 = os.path.join(OUT_DIR, "zyntra-blackout.mp4")
 scene.render.filepath = out_mp4
 bpy.ops.render.render(animation=True)
 print(f"OK: zyntra-blackout.mp4 -> {frame_end} frames, {os.path.getsize(out_mp4)/1024/1024:.2f} MB")
+

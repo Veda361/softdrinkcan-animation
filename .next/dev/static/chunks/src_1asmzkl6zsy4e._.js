@@ -1269,7 +1269,7 @@ __turbopack_context__.s([
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 'use client';
 ;
-function SpecialityAnnotation({ spec, isMobile, setRefs }) {
+function SpecialityAnnotation({ spec, editionId, isMobile, setRefs }) {
     const lp = isMobile ? spec.mobileLabelPos : spec.labelPos;
     const elbowX = lp.x < spec.targetPos.x ? lp.x + 12 : lp.x - 4;
     const points = `${spec.targetPos.x},${spec.targetPos.y} ${elbowX},${lp.y + 4} ${lp.x + 4},${lp.y + 4}`;
@@ -1290,7 +1290,7 @@ function SpecialityAnnotation({ spec, isMobile, setRefs }) {
             rootEl = el;
             sync();
         },
-        className: "speciality-annotation",
+        className: `speciality-annotation is-${editionId}`,
         "data-speciality-id": spec.id,
         style: {
             opacity: 0
@@ -1313,12 +1313,12 @@ function SpecialityAnnotation({ spec, isMobile, setRefs }) {
                     strokeDashoffset: "100"
                 }, void 0, false, {
                     fileName: "[project]/src/components/cinematic/SpecialityAnnotation.tsx",
-                    lineNumber: 55,
+                    lineNumber: 57,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/cinematic/SpecialityAnnotation.tsx",
-                lineNumber: 49,
+                lineNumber: 51,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1337,20 +1337,20 @@ function SpecialityAnnotation({ spec, isMobile, setRefs }) {
                         className: "speciality-marker-dot"
                     }, void 0, false, {
                         fileName: "[project]/src/components/cinematic/SpecialityAnnotation.tsx",
-                        lineNumber: 80,
+                        lineNumber: 82,
                         columnNumber: 9
                     }, this),
                     spec.showFocusRing ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                         className: "speciality-focus-ring"
                     }, void 0, false, {
                         fileName: "[project]/src/components/cinematic/SpecialityAnnotation.tsx",
-                        lineNumber: 81,
+                        lineNumber: 83,
                         columnNumber: 31
                     }, this) : null
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/cinematic/SpecialityAnnotation.tsx",
-                lineNumber: 68,
+                lineNumber: 70,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1369,7 +1369,7 @@ function SpecialityAnnotation({ spec, isMobile, setRefs }) {
                         children: spec.indexLabel
                     }, void 0, false, {
                         fileName: "[project]/src/components/cinematic/SpecialityAnnotation.tsx",
-                        lineNumber: 95,
+                        lineNumber: 97,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1377,7 +1377,7 @@ function SpecialityAnnotation({ spec, isMobile, setRefs }) {
                         children: spec.title
                     }, void 0, false, {
                         fileName: "[project]/src/components/cinematic/SpecialityAnnotation.tsx",
-                        lineNumber: 96,
+                        lineNumber: 98,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1385,7 +1385,7 @@ function SpecialityAnnotation({ spec, isMobile, setRefs }) {
                         children: spec.summary
                     }, void 0, false, {
                         fileName: "[project]/src/components/cinematic/SpecialityAnnotation.tsx",
-                        lineNumber: 97,
+                        lineNumber: 99,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1393,19 +1393,19 @@ function SpecialityAnnotation({ spec, isMobile, setRefs }) {
                         children: spec.description
                     }, void 0, false, {
                         fileName: "[project]/src/components/cinematic/SpecialityAnnotation.tsx",
-                        lineNumber: 98,
+                        lineNumber: 100,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/cinematic/SpecialityAnnotation.tsx",
-                lineNumber: 84,
+                lineNumber: 86,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/cinematic/SpecialityAnnotation.tsx",
-        lineNumber: 40,
+        lineNumber: 42,
         columnNumber: 5
     }, this);
 }
@@ -1678,16 +1678,38 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$cinemat
 'use client';
 ;
 ;
-function ZyntraVideoStage({ config, videoRef, finalHeroRef, progressBarRef, isMobile, setAnnotationRefs, onExploreClick }) {
+function ZyntraVideoStage({ edition, allEditions, activeEditionId, videoRef, finalHeroRef, progressBarRef, isMobile, setAnnotationRefs, onExploreClick, onSelectEdition }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "zyntra-hero-sticky",
+        className: `zyntra-hero-sticky is-${edition.id}`,
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "zyntra-ambient-backdrop",
                 "aria-hidden": "true"
             }, void 0, false, {
                 fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-                lineNumber: 28,
+                lineNumber: 34,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "zyntra-edition-indicator",
+                role: "navigation",
+                "aria-label": "Zyntra Editions",
+                children: allEditions.map((ed)=>{
+                    const isActive = ed.id === activeEditionId;
+                    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        className: `zyntra-edition-btn ${isActive ? 'is-active' : ''}`,
+                        onClick: ()=>onSelectEdition(ed.id),
+                        children: ed.numberLabel
+                    }, ed.id, false, {
+                        fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
+                        lineNumber: 40,
+                        columnNumber: 13
+                    }, this);
+                })
+            }, void 0, false, {
+                fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
+                lineNumber: 36,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1695,8 +1717,8 @@ function ZyntraVideoStage({ config, videoRef, finalHeroRef, progressBarRef, isMo
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("video", {
                         ref: videoRef,
-                        src: config.videoSrc,
-                        poster: config.posterSrc,
+                        src: edition.videoSrc,
+                        poster: edition.posterSrc,
                         muted: true,
                         playsInline: true,
                         preload: "auto",
@@ -1704,29 +1726,30 @@ function ZyntraVideoStage({ config, videoRef, finalHeroRef, progressBarRef, isMo
                         className: "zyntra-video-el"
                     }, void 0, false, {
                         fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-                        lineNumber: 31,
+                        lineNumber: 53,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "zyntra-annotations-layer",
-                        children: config.specialities.map((spec, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$cinematic$2f$SpecialityAnnotation$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SpecialityAnnotation"], {
+                        children: edition.specialities.map((spec, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$cinematic$2f$SpecialityAnnotation$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SpecialityAnnotation"], {
                                 spec: spec,
+                                editionId: edition.id,
                                 isMobile: isMobile,
                                 setRefs: setAnnotationRefs(idx)
                             }, spec.id, false, {
                                 fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-                                lineNumber: 44,
+                                lineNumber: 66,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-                        lineNumber: 42,
+                        lineNumber: 64,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-                lineNumber: 30,
+                lineNumber: 52,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1734,7 +1757,7 @@ function ZyntraVideoStage({ config, videoRef, finalHeroRef, progressBarRef, isMo
                 "aria-hidden": "true"
             }, void 0, false, {
                 fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-                lineNumber: 54,
+                lineNumber: 77,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1746,42 +1769,42 @@ function ZyntraVideoStage({ config, videoRef, finalHeroRef, progressBarRef, isMo
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                         className: "zyntra-final-kicker",
-                        children: config.finalHero.kicker
+                        children: edition.finalHero.kicker
                     }, void 0, false, {
                         fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-                        lineNumber: 57,
+                        lineNumber: 80,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
                         className: "zyntra-final-heading",
-                        children: config.finalHero.heading
+                        children: edition.finalHero.heading
                     }, void 0, false, {
                         fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-                        lineNumber: 58,
+                        lineNumber: 81,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                         className: "zyntra-final-sub",
-                        children: config.subtitle
+                        children: edition.finalHero.subhead
                     }, void 0, false, {
                         fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-                        lineNumber: 59,
+                        lineNumber: 82,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                         type: "button",
                         className: "zyntra-explore-cta",
-                        onClick: onExploreClick,
-                        children: config.finalHero.ctaLabel
+                        onClick: ()=>onExploreClick(edition.finalHero.ctaTargetId),
+                        children: edition.finalHero.ctaLabel
                     }, void 0, false, {
                         fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-                        lineNumber: 60,
+                        lineNumber: 83,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-                lineNumber: 56,
+                lineNumber: 79,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1789,10 +1812,13 @@ function ZyntraVideoStage({ config, videoRef, finalHeroRef, progressBarRef, isMo
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                         className: "zyntra-scroll-hint-text",
-                        children: "SCROLL TO FRACTURE"
-                    }, void 0, false, {
+                        children: [
+                            edition.numberLabel,
+                            " — SCROLL TO FRACTURE"
+                        ]
+                    }, void 0, true, {
                         fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-                        lineNumber: 70,
+                        lineNumber: 93,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1803,24 +1829,24 @@ function ZyntraVideoStage({ config, videoRef, finalHeroRef, progressBarRef, isMo
                             className: "zyntra-progress-fill"
                         }, void 0, false, {
                             fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-                            lineNumber: 72,
+                            lineNumber: 97,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-                        lineNumber: 71,
+                        lineNumber: 96,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-                lineNumber: 69,
+                lineNumber: 92,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/cinematic/ZyntraVideoStage.tsx",
-        lineNumber: 27,
+        lineNumber: 33,
         columnNumber: 5
     }, this);
 }

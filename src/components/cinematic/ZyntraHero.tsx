@@ -3,7 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ZYNTRA_PRODUCT_CONFIG } from '@/config/zyntraProductConfig';
+import {
+  ZYNTRA_EDITIONS,
+  type ZyntraEditionConfig,
+} from '@/config/zyntraEditions';
 import { useExperienceStore } from '@/state/experienceStore';
 import { evaluateSpecialityState } from '@/timelines/SpecialityTimeline';
 import type { SpecialityAnnotationRefs } from './SpecialityAnnotation';
@@ -13,22 +16,30 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-export function ZyntraHero() {
-  const reducedMotion = useExperienceStore((s) => s.reducedMotion);
-  const [isMobile, setIsMobile] = useState(false);
-
-  const heroTrackRef = useRef<HTMLElement | null>(null);
+function ZyntraEditionSection({
+  edition,
+  allEditions,
+  activeEditionId,
+  isMobile,
+  reducedMotion,
+  onEnterEdition,
+  onSelectEdition,
+  onExploreClick,
+}: {
+  edition: ZyntraEditionConfig;
+  allEditions: ZyntraEditionConfig[];
+  activeEditionId: 'original' | 'blackout';
+  isMobile: boolean;
+  reducedMotion: boolean;
+  onEnterEdition: (id: 'original' | 'blackout') => void;
+  onSelectEdition: (id: 'original' | 'blackout') => void;
+  onExploreClick: (targetId: string) => void;
+}) {
+  const trackRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const finalHeroRef = useRef<HTMLDivElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
   const annotationRefs = useRef<Array<SpecialityAnnotationRefs>>([]);
-
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth <= 768);
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, []);
 
   const setAnnotationRefs = useCallback(
     (index: number) => (refs: SpecialityAnnotationRefs) => {
@@ -37,15 +48,8 @@ export function ZyntraHero() {
     []
   );
 
-  const handleExploreClick = useCallback(() => {
-    const target = document.getElementById(ZYNTRA_PRODUCT_CONFIG.finalHero.ctaTargetId);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, []);
-
   useEffect(() => {
-    const trackEl = heroTrackRef.current;
+    const trackEl = trackRef.current;
     const video = videoRef.current;
     if (!trackEl || !video) return;
 
@@ -92,7 +96,7 @@ export function ZyntraHero() {
         progressBarRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
       }
 
-      ZYNTRA_PRODUCT_CONFIG.specialities.forEach((spec, idx) => {
+      edition.specialities.forEach((spec, idx) => {
         const refs = annotationRefs.current[idx];
         if (!refs?.root) return;
         const st = evaluateSpecialityState(
@@ -114,7 +118,7 @@ export function ZyntraHero() {
       });
 
       if (finalHeroRef.current) {
-        const start = ZYNTRA_PRODUCT_CONFIG.finalHero.progressStart;
+        const start = edition.finalHero.progressStart;
         const heroOpacity =
           p < start ? 0 : Math.min(1, (p - start) / Math.max(0.01, 1 - start));
         finalHeroRef.current.style.opacity = heroOpacity.toFixed(3);
@@ -160,6 +164,8 @@ export function ZyntraHero() {
       start: 'top top',
       end: 'bottom bottom',
       scrub: true,
+      onEnter: () => onEnterEdition(edition.id),
+      onEnterBack: () => onEnterEdition(edition.id),
       onUpdate: (self) => {
         const p = Math.min(1, Math.max(0, self.progress));
         targetProgress = p;
@@ -184,25 +190,102 @@ export function ZyntraHero() {
       document.removeEventListener('visibilitychange', onVisibilityChange);
       ensurePaused();
     };
-  }, [reducedMotion]);
+  }, [edition, reducedMotion, onEnterEdition]);
 
   return (
     <section
-      id="zyntra-hero"
-      ref={heroTrackRef}
-      className="zyntra-hero-track"
-      aria-label="ZYNTRA cinematic product hero"
+      id={`zyntra-edition-${edition.id}`}
+      ref={trackRef}
+      className={`zyntra-hero-track is-${edition.id}`}
+      style={
+        {
+          '--ed-accent': edition.theme.accent,
+          '--ed-secondary': edition.theme.secondary,
+          '--ed-glow': edition.theme.glow,
+          '--ed-surface': edition.theme.surface,
+          '--ed-border': edition.theme.border,
+          '--ed-text': edition.theme.text,
+          '--ed-summary': edition.theme.summaryText,
+          '--ed-pointer': edition.theme.pointerStroke,
+        } as React.CSSProperties
+      }
+      aria-label={`${edition.productName} ${edition.editionName} cinematic experience`}
     >
       <ZyntraVideoStage
-        config={ZYNTRA_PRODUCT_CONFIG}
+        edition={edition}
+        allEditions={allEditions}
+        activeEditionId={activeEditionId}
         videoRef={videoRef}
         finalHeroRef={finalHeroRef}
         progressBarRef={progressBarRef}
         isMobile={isMobile}
         setAnnotationRefs={setAnnotationRefs}
-        onExploreClick={handleExploreClick}
+        onExploreClick={onExploreClick}
+        onSelectEdition={onSelectEdition}
       />
     </section>
   );
 }
 
+export function ZyntraHero() {
+  const reducedMotion = useExperienceStore((s) => s.reducedMotion);
+  const [activeEditionId, setActiveEditionId] = useState<'original' | 'blackout'>('original');
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth <= 768);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
+
+  const handleExploreClick = useCallback((targetId: string) => {
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
+
+  const handleSelectEdition = useCallback((editionId: 'original' | 'blackout') => {
+    setActiveEditionId(editionId);
+    const el = document.getElementById(`zyntra-edition-${editionId}`);
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  }, []);
+
+  return (
+    <div id="zyntra-hero">
+      <ZyntraEditionSection
+        edition={ZYNTRA_EDITIONS[0]}
+        allEditions={ZYNTRA_EDITIONS}
+        activeEditionId={activeEditionId}
+        isMobile={isMobile}
+        reducedMotion={reducedMotion}
+        onEnterEdition={setActiveEditionId}
+        onSelectEdition={handleSelectEdition}
+        onExploreClick={handleExploreClick}
+      />
+
+      <div id="zyntra-edition-transition" className="zyntra-edition-bridge" aria-hidden="true">
+        <div className="zyntra-bridge-inner">
+          <p className="zyntra-bridge-kicker">EDITION 02 / FLAVOUR TRANSITION</p>
+          <h2 className="zyntra-bridge-title">BLACKOUT</h2>
+          <p className="zyntra-bridge-sub">BLACKCURRANT · DARK GRAPE · MATTE GRAPHITE</p>
+        </div>
+      </div>
+
+      <ZyntraEditionSection
+        edition={ZYNTRA_EDITIONS[1]}
+        allEditions={ZYNTRA_EDITIONS}
+        activeEditionId={activeEditionId}
+        isMobile={isMobile}
+        reducedMotion={reducedMotion}
+        onEnterEdition={setActiveEditionId}
+        onSelectEdition={handleSelectEdition}
+        onExploreClick={handleExploreClick}
+      />
+    </div>
+  );
+}

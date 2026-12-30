@@ -1484,4 +1484,173 @@ html, body {
   }
 }
 
+.zyntra-hero-track.is-blackout, .zyntra-hero-sticky.is-blackout {
+  background: #060608;
+}
+
+.zyntra-hero-sticky .zyntra-ambient-backdrop {
+  background: radial-gradient(ellipse 65% 58% at 50% 48%,
+    var(--ed-glow, #8b5cf629) 0%,
+    #0c0c1024 48%,
+    #050508 100%);
+}
+
+.zyntra-hero-sticky.is-blackout .zyntra-ambient-backdrop {
+  background: radial-gradient(62% 52% at 50% 46%, #d4d4d81a 0%, #3b076414 46%, #060608 100%);
+}
+
+.zyntra-edition-indicator {
+  z-index: 6;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: #08080cb8;
+  border: 1px solid #ffffff1f;
+  align-items: center;
+  gap: .45rem;
+  padding: .25rem;
+  display: inline-flex;
+  position: absolute;
+  top: 4.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.zyntra-edition-btn {
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #ffffff8f;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: .34rem .75rem;
+  font-size: .62rem;
+  font-weight: 700;
+  transition: color .2s, background .2s;
+}
+
+.zyntra-edition-btn:hover {
+  color: #fff;
+}
+
+.zyntra-edition-btn.is-active {
+  color: var(--ed-text, #fff);
+  background: #ffffff1a;
+}
+
+.speciality-annotation .speciality-pointer-line {
+  stroke: var(--ed-pointer, #a78bfa);
+}
+
+.speciality-annotation .speciality-label-box {
+  background: var(--ed-surface, #080710c7);
+  border-color: var(--ed-border, #a78bfa59);
+}
+
+.speciality-annotation .speciality-eyebrow {
+  color: var(--ed-accent, #a78bfa);
+}
+
+.speciality-annotation .speciality-title {
+  color: var(--ed-text, #fff);
+}
+
+.speciality-annotation .speciality-summary {
+  color: var(--ed-summary, #c4b5fd);
+}
+
+.speciality-annotation.is-blackout .speciality-marker-dot {
+  background: #e4e4e7;
+  box-shadow: 0 0 10px #a855f7bf;
+}
+
+.speciality-annotation.is-blackout .speciality-focus-ring {
+  border-color: #d4d4d88c;
+  box-shadow: 0 0 14px #9333ea47;
+}
+
+.is-blackout .zyntra-progress-fill {
+  background: linear-gradient(90deg, #71717a 0%, #9333ea 100%);
+}
+
+.is-blackout .zyntra-final-kicker {
+  color: #d4d4d8;
+}
+
+.is-blackout .zyntra-final-heading {
+  background: linear-gradient(#fff 0%, #a1a1aa 100%);
+  color: #0000;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.is-blackout .zyntra-explore-cta {
+  background: #18181ba6;
+  border-color: #a855f78c;
+}
+
+.is-blackout .zyntra-explore-cta:hover {
+  background: #9333ea47;
+  border-color: #d8b4fe;
+}
+
+.zyntra-edition-bridge {
+  background: linear-gradient(#050508 0%, #09090d 50%, #060608 100%);
+  border-top: 1px solid #ffffff0f;
+  border-bottom: 1px solid #ffffff0f;
+  place-items: center;
+  width: 100%;
+  height: 85vh;
+  display: grid;
+  position: relative;
+}
+
+.zyntra-bridge-inner {
+  text-align: center;
+  padding: 2rem;
+}
+
+.zyntra-bridge-kicker {
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: #a855f7;
+  font-size: .66rem;
+  font-weight: 700;
+}
+
+.zyntra-bridge-title {
+  font-family: var(--font-display);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  background: linear-gradient(#f4f4f5 0%, #71717a 100%);
+  color: #0000;
+  -webkit-background-clip: text;
+  background-clip: text;
+  margin-top: .4rem;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 800;
+}
+
+.zyntra-bridge-sub {
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #d4d4d88c;
+  margin-top: .55rem;
+  font-size: .72rem;
+}
+
+@media (max-width: 768px) {
+  .zyntra-edition-indicator {
+    top: 3.85rem;
+  }
+
+  .zyntra-edition-btn {
+    padding: .28rem .55rem;
+    font-size: .56rem;
+  }
+
+  .zyntra-edition-bridge {
+    height: 60vh;
+  }
+}
+
 /*# sourceMappingURL=src_app_globals_162hn9oqc8uss.css.map*/

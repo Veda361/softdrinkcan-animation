@@ -3,8 +3,8 @@
 import { useState } from 'react';
 
 const NAV_ITEMS = [
-  { id: 'zyntra-hero', label: 'Zyntra' },
-  { id: 'cinematic-video-showcase', label: 'Editions' },
+  { id: 'zyntra-edition-original', label: 'Original' },
+  { id: 'zyntra-edition-blackout', label: 'Blackout' },
 ];
 
 export function BrandNav() {

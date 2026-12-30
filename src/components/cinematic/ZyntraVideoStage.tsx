@@ -1,37 +1,59 @@
 'use client';
 
-import type { ZyntraProductConfig } from '@/config/zyntraProductConfig';
+import type { ZyntraEditionConfig } from '@/config/zyntraEditions';
 import {
   SpecialityAnnotation,
   type SpecialityAnnotationRefs,
 } from './SpecialityAnnotation';
 
 export function ZyntraVideoStage({
-  config,
+  edition,
+  allEditions,
+  activeEditionId,
   videoRef,
   finalHeroRef,
   progressBarRef,
   isMobile,
   setAnnotationRefs,
   onExploreClick,
+  onSelectEdition,
 }: {
-  config: ZyntraProductConfig;
+  edition: ZyntraEditionConfig;
+  allEditions: ZyntraEditionConfig[];
+  activeEditionId: 'original' | 'blackout';
   videoRef: React.RefObject<HTMLVideoElement | null>;
   finalHeroRef: React.RefObject<HTMLDivElement | null>;
   progressBarRef: React.RefObject<HTMLDivElement | null>;
   isMobile: boolean;
   setAnnotationRefs: (index: number) => (refs: SpecialityAnnotationRefs) => void;
-  onExploreClick: () => void;
+  onExploreClick: (targetId: string) => void;
+  onSelectEdition: (editionId: 'original' | 'blackout') => void;
 }) {
   return (
-    <div className="zyntra-hero-sticky">
+    <div className={`zyntra-hero-sticky is-${edition.id}`}>
       <div className="zyntra-ambient-backdrop" aria-hidden="true" />
+
+      <div className="zyntra-edition-indicator" role="navigation" aria-label="Zyntra Editions">
+        {allEditions.map((ed) => {
+          const isActive = ed.id === activeEditionId;
+          return (
+            <button
+              key={ed.id}
+              type="button"
+              className={`zyntra-edition-btn ${isActive ? 'is-active' : ''}`}
+              onClick={() => onSelectEdition(ed.id)}
+            >
+              {ed.numberLabel}
+            </button>
+          );
+        })}
+      </div>
 
       <div className="zyntra-video-stage-box">
         <video
           ref={videoRef}
-          src={config.videoSrc}
-          poster={config.posterSrc}
+          src={edition.videoSrc}
+          poster={edition.posterSrc}
           muted
           playsInline
           preload="auto"
@@ -40,10 +62,11 @@ export function ZyntraVideoStage({
         />
 
         <div className="zyntra-annotations-layer">
-          {config.specialities.map((spec, idx) => (
+          {edition.specialities.map((spec, idx) => (
             <SpecialityAnnotation
               key={spec.id}
               spec={spec}
+              editionId={edition.id}
               isMobile={isMobile}
               setRefs={setAnnotationRefs(idx)}
             />
@@ -54,20 +77,22 @@ export function ZyntraVideoStage({
       <div className="zyntra-vignette" aria-hidden="true" />
 
       <div ref={finalHeroRef} className="zyntra-final-hero" style={{ opacity: 0 }}>
-        <p className="zyntra-final-kicker">{config.finalHero.kicker}</p>
-        <h1 className="zyntra-final-heading">{config.finalHero.heading}</h1>
-        <p className="zyntra-final-sub">{config.subtitle}</p>
+        <p className="zyntra-final-kicker">{edition.finalHero.kicker}</p>
+        <h1 className="zyntra-final-heading">{edition.finalHero.heading}</h1>
+        <p className="zyntra-final-sub">{edition.finalHero.subhead}</p>
         <button
           type="button"
           className="zyntra-explore-cta"
-          onClick={onExploreClick}
+          onClick={() => onExploreClick(edition.finalHero.ctaTargetId)}
         >
-          {config.finalHero.ctaLabel}
+          {edition.finalHero.ctaLabel}
         </button>
       </div>
 
       <div className="zyntra-scroll-hint">
-        <span className="zyntra-scroll-hint-text">SCROLL TO FRACTURE</span>
+        <span className="zyntra-scroll-hint-text">
+          {edition.numberLabel} — SCROLL TO FRACTURE
+        </span>
         <div className="zyntra-progress-track" aria-hidden="true">
           <div ref={progressBarRef} className="zyntra-progress-fill" />
         </div>
@@ -75,4 +100,3 @@ export function ZyntraVideoStage({
     </div>
   );
 }
-

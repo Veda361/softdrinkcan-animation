@@ -1,6 +1,6 @@
 'use client';
 
-import type { SpecialityAnnotationSpec } from '@/config/zyntraProductConfig';
+import type { EditionSpecialitySpec } from '@/config/zyntraEditions';
 
 export interface SpecialityAnnotationRefs {
   root: HTMLDivElement | null;
@@ -11,10 +11,12 @@ export interface SpecialityAnnotationRefs {
 
 export function SpecialityAnnotation({
   spec,
+  editionId,
   isMobile,
   setRefs,
 }: {
-  spec: SpecialityAnnotationSpec;
+  spec: EditionSpecialitySpec;
+  editionId: 'original' | 'blackout';
   isMobile: boolean;
   setRefs: (refs: SpecialityAnnotationRefs) => void;
 }) {
@@ -42,7 +44,7 @@ export function SpecialityAnnotation({
         rootEl = el;
         sync();
       }}
-      className="speciality-annotation"
+      className={`speciality-annotation is-${editionId}`}
       data-speciality-id={spec.id}
       style={{ opacity: 0 }}
     >
@@ -100,4 +102,3 @@ export function SpecialityAnnotation({
     </div>
   );
 }
-
