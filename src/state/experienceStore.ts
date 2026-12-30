@@ -17,7 +17,9 @@ interface ExperienceState {
   openingPlayed: boolean;
   pullTabSignal: number;
   resetViewSignal: number;
+  retryLoadSignal: number;
   activeChapter: number;
+  loadingProgress: number;
   assetStatus: 'loading' | 'ready' | 'missing-glb' | 'error';
   assetErrorMessage: string | null;
   renderStats: { calls: number; triangles: number; textures: number };
@@ -30,7 +32,9 @@ interface ExperienceState {
   setOpeningPlayed: (played: boolean) => void;
   triggerPullTab: () => void;
   triggerResetView: () => void;
+  triggerRetryLoad: () => void;
   setActiveChapter: (chapter: number) => void;
+  setLoadingProgress: (progress: number) => void;
   setQualityTier: (tier: QualityTier) => void;
   setReducedMotion: (reduced: boolean) => void;
   setAssetStatus: (
@@ -52,7 +56,9 @@ export const useExperienceStore = create<ExperienceState>((set, get) => ({
   openingPlayed: false,
   pullTabSignal: 0,
   resetViewSignal: 0,
+  retryLoadSignal: 0,
   activeChapter: 0,
+  loadingProgress: 0,
   assetStatus: 'loading',
   assetErrorMessage: null,
   renderStats: { calls: 0, triangles: 0, textures: 0 },
@@ -86,7 +92,15 @@ export const useExperienceStore = create<ExperienceState>((set, get) => ({
       activeHotspotId: null,
       resetViewSignal: s.resetViewSignal + 1,
     })),
+  triggerRetryLoad: () =>
+    set((s) => ({
+      assetStatus: 'loading',
+      assetErrorMessage: null,
+      loadingProgress: 0,
+      retryLoadSignal: s.retryLoadSignal + 1,
+    })),
   setActiveChapter: (activeChapter) => set({ activeChapter }),
+  setLoadingProgress: (loadingProgress) => set({ loadingProgress }),
   setQualityTier: (qualityTier) => set({ qualityTier }),
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),
   setAssetStatus: (assetStatus, assetErrorMessage = null) =>

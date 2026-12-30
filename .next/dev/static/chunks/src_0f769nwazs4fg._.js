@@ -131,26 +131,166 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
+class CanvasErrorBoundary extends __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Component"] {
+    state = {
+        hasError: false,
+        message: ''
+    };
+    static getDerivedStateFromError(error) {
+        return {
+            hasError: true,
+            message: error.message
+        };
+    }
+    render() {
+        if (this.state.hasError) {
+            return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "webgl-fallback",
+                role: "alert",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            children: "3D stage encountered a rendering error."
+                        }, void 0, false, {
+                            fileName: "[project]/src/engine/ExperienceCanvas.tsx",
+                            lineNumber: 26,
+                            columnNumber: 13
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            className: "fallback-detail",
+                            children: this.state.message
+                        }, void 0, false, {
+                            fileName: "[project]/src/engine/ExperienceCanvas.tsx",
+                            lineNumber: 27,
+                            columnNumber: 13
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/engine/ExperienceCanvas.tsx",
+                    lineNumber: 25,
+                    columnNumber: 11
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/src/engine/ExperienceCanvas.tsx",
+                lineNumber: 24,
+                columnNumber: 9
+            }, this);
+        }
+        return this.props.children;
+    }
+}
 function ExperienceCanvas() {
     _s();
     const [contextLost, setContextLost] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [webglSupported, setWebglSupported] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(true);
     const qualityTier = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$state$2f$experienceStore$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useExperienceStore"])({
         "ExperienceCanvas.useExperienceStore[qualityTier]": (s)=>s.qualityTier
     }["ExperienceCanvas.useExperienceStore[qualityTier]"]);
-    if (contextLost) {
+    const retryLoadSignal = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$state$2f$experienceStore$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useExperienceStore"])({
+        "ExperienceCanvas.useExperienceStore[retryLoadSignal]": (s)=>s.retryLoadSignal
+    }["ExperienceCanvas.useExperienceStore[retryLoadSignal]"]);
+    const setLoadingProgress = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$state$2f$experienceStore$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useExperienceStore"])({
+        "ExperienceCanvas.useExperienceStore[setLoadingProgress]": (s)=>s.setLoadingProgress
+    }["ExperienceCanvas.useExperienceStore[setLoadingProgress]"]);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "ExperienceCanvas.useEffect": ()=>{
+            try {
+                const testCanvas = document.createElement('canvas');
+                const ctx = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl');
+                if (!ctx) setWebglSupported(false);
+            } catch  {
+                setWebglSupported(false);
+            }
+        }
+    }["ExperienceCanvas.useEffect"], []);
+    // Track real GLB & texture loading progress via Three.js DefaultLoadingManager
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "ExperienceCanvas.useEffect": ()=>{
+            const manager = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DefaultLoadingManager"];
+            const prevProgress = manager.onProgress;
+            const prevLoad = manager.onLoad;
+            const prevError = manager.onError;
+            manager.onProgress = ({
+                "ExperienceCanvas.useEffect": (_url, loaded, total)=>{
+                    if (total > 0) {
+                        setLoadingProgress(Math.min(99, loaded / total * 100));
+                    }
+                    prevProgress?.(_url, loaded, total);
+                }
+            })["ExperienceCanvas.useEffect"];
+            manager.onLoad = ({
+                "ExperienceCanvas.useEffect": ()=>{
+                    setLoadingProgress(100);
+                    prevLoad?.();
+                }
+            })["ExperienceCanvas.useEffect"];
+            manager.onError = ({
+                "ExperienceCanvas.useEffect": (url)=>{
+                    __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$state$2f$experienceStore$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useExperienceStore"].getState().setAssetStatus('error', `Failed to load asset: ${url}`);
+                    prevError?.(url);
+                }
+            })["ExperienceCanvas.useEffect"];
+            return ({
+                "ExperienceCanvas.useEffect": ()=>{
+                    manager.onProgress = prevProgress;
+                    manager.onLoad = prevLoad;
+                    manager.onError = prevError;
+                }
+            })["ExperienceCanvas.useEffect"];
+        }
+    }["ExperienceCanvas.useEffect"], [
+        setLoadingProgress,
+        retryLoadSignal
+    ]);
+    if (!webglSupported) {
         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "webgl-fallback",
             role: "status",
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                children: "WebGL rendering context was interrupted. Reload to restore the 3D stage."
+                children: "WebGL is unavailable on this device. Viewing product overview mode."
             }, void 0, false, {
                 fileName: "[project]/src/engine/ExperienceCanvas.tsx",
-                lineNumber: 18,
+                lineNumber: 90,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/engine/ExperienceCanvas.tsx",
-            lineNumber: 17,
+            lineNumber: 89,
+            columnNumber: 7
+        }, this);
+    }
+    if (contextLost) {
+        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "webgl-fallback",
+            role: "status",
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        children: "WebGL rendering context was interrupted."
+                    }, void 0, false, {
+                        fileName: "[project]/src/engine/ExperienceCanvas.tsx",
+                        lineNumber: 99,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        className: "preloader-retry",
+                        onClick: ()=>window.location.reload(),
+                        children: "Restore 3D Stage"
+                    }, void 0, false, {
+                        fileName: "[project]/src/engine/ExperienceCanvas.tsx",
+                        lineNumber: 100,
+                        columnNumber: 11
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/engine/ExperienceCanvas.tsx",
+                lineNumber: 98,
+                columnNumber: 9
+            }, this)
+        }, void 0, false, {
+            fileName: "[project]/src/engine/ExperienceCanvas.tsx",
+            lineNumber: 97,
             columnNumber: 7
         }, this);
     }
@@ -164,56 +304,67 @@ function ExperienceCanvas() {
         1,
         1
     ];
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$react$2d$three$2d$fiber$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["Canvas"], {
-        shadows: qualityTier !== 'low',
-        dpr: dpr,
-        camera: {
-            fov: 35,
-            near: 0.02,
-            far: 25,
-            position: [
-                0,
-                0.015,
-                0.35
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CanvasErrorBoundary, {
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$react$2d$three$2d$fiber$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["Canvas"], {
+            shadows: qualityTier !== 'low',
+            dpr: dpr,
+            camera: {
+                fov: 35,
+                near: 0.02,
+                far: 25,
+                position: [
+                    0,
+                    0.015,
+                    0.35
+                ]
+            },
+            gl: {
+                antialias: true,
+                powerPreference: 'high-performance',
+                toneMapping: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ACESFilmicToneMapping"],
+                toneMappingExposure: 1.0
+            },
+            onCreated: ({ gl })=>{
+                gl.domElement.addEventListener('webglcontextlost', (e)=>{
+                    e.preventDefault();
+                    setContextLost(true);
+                });
+                gl.domElement.addEventListener('webglcontextrestored', ()=>{
+                    setContextLost(false);
+                });
+            },
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$engine$2f$QualityManager$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["QualityManager"], {}, void 0, false, {
+                    fileName: "[project]/src/engine/ExperienceCanvas.tsx",
+                    lineNumber: 138,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$engine$2f$CameraRig$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CameraRig"], {}, void 0, false, {
+                    fileName: "[project]/src/engine/ExperienceCanvas.tsx",
+                    lineNumber: 139,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$engine$2f$StageDirector$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["StageDirector"], {}, void 0, false, {
+                    fileName: "[project]/src/engine/ExperienceCanvas.tsx",
+                    lineNumber: 140,
+                    columnNumber: 9
+                }, this)
             ]
-        },
-        gl: {
-            antialias: true,
-            powerPreference: 'high-performance',
-            toneMapping: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ACESFilmicToneMapping"],
-            toneMappingExposure: 1.05
-        },
-        onCreated: ({ gl })=>{
-            gl.domElement.addEventListener('webglcontextlost', (e)=>{
-                e.preventDefault();
-                setContextLost(true);
-            });
-        },
-        children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$engine$2f$QualityManager$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["QualityManager"], {}, void 0, false, {
-                fileName: "[project]/src/engine/ExperienceCanvas.tsx",
-                lineNumber: 44,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$engine$2f$CameraRig$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CameraRig"], {}, void 0, false, {
-                fileName: "[project]/src/engine/ExperienceCanvas.tsx",
-                lineNumber: 45,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$engine$2f$StageDirector$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["StageDirector"], {}, void 0, false, {
-                fileName: "[project]/src/engine/ExperienceCanvas.tsx",
-                lineNumber: 46,
-                columnNumber: 7
-            }, this)
-        ]
-    }, void 0, true, {
+        }, retryLoadSignal, true, {
+            fileName: "[project]/src/engine/ExperienceCanvas.tsx",
+            lineNumber: 117,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
         fileName: "[project]/src/engine/ExperienceCanvas.tsx",
-        lineNumber: 27,
+        lineNumber: 116,
         columnNumber: 5
     }, this);
 }
-_s(ExperienceCanvas, "v+2n1qWDcNfOKKHwer8yrnk/85o=", false, function() {
+_s(ExperienceCanvas, "S8FL0fgXDDqo9GssRItlrBMmZsM=", false, function() {
     return [
+        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$state$2f$experienceStore$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useExperienceStore"],
+        __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$state$2f$experienceStore$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useExperienceStore"],
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$state$2f$experienceStore$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useExperienceStore"]
     ];
 });

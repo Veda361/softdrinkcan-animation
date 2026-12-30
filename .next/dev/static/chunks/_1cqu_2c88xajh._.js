@@ -1424,7 +1424,9 @@ const useExperienceStore = (0, __TURBOPACK__imported__module__$5b$project$5d2f$n
         openingPlayed: false,
         pullTabSignal: 0,
         resetViewSignal: 0,
+        retryLoadSignal: 0,
         activeChapter: 0,
+        loadingProgress: 0,
         assetStatus: 'loading',
         assetErrorMessage: null,
         renderStats: {
@@ -1472,8 +1474,17 @@ const useExperienceStore = (0, __TURBOPACK__imported__module__$5b$project$5d2f$n
                     activeHotspotId: null,
                     resetViewSignal: s.resetViewSignal + 1
                 })),
+        triggerRetryLoad: ()=>set((s)=>({
+                    assetStatus: 'loading',
+                    assetErrorMessage: null,
+                    loadingProgress: 0,
+                    retryLoadSignal: s.retryLoadSignal + 1
+                })),
         setActiveChapter: (activeChapter)=>set({
                 activeChapter
+            }),
+        setLoadingProgress: (loadingProgress)=>set({
+                loadingProgress
             }),
         setQualityTier: (qualityTier)=>set({
                 qualityTier
@@ -2067,12 +2078,12 @@ const ExperienceCanvas = (0, __TURBOPACK__imported__module__$5b$project$5d2f$nod
                 children: "Initializing 3D Stage…"
             }, void 0, false, {
                 fileName: "[project]/src/ui/ExperienceStage.tsx",
-                lineNumber: 12,
+                lineNumber: 13,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0))
         }, void 0, false, {
             fileName: "[project]/src/ui/ExperienceStage.tsx",
-            lineNumber: 11,
+            lineNumber: 12,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0))
 });
@@ -2087,23 +2098,23 @@ function ExperienceStage() {
                         className: "canvas-layer",
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ExperienceCanvas, {}, void 0, false, {
                             fileName: "[project]/src/ui/ExperienceStage.tsx",
-                            lineNumber: 23,
+                            lineNumber: 24,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/ui/ExperienceStage.tsx",
-                        lineNumber: 22,
+                        lineNumber: 23,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$ui$2f$ExperienceHUD$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ExperienceHUD"], {}, void 0, false, {
                         fileName: "[project]/src/ui/ExperienceStage.tsx",
-                        lineNumber: 25,
+                        lineNumber: 26,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/ui/ExperienceStage.tsx",
-                lineNumber: 21,
+                lineNumber: 22,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2112,13 +2123,13 @@ function ExperienceStage() {
                 "aria-hidden": "true"
             }, void 0, false, {
                 fileName: "[project]/src/ui/ExperienceStage.tsx",
-                lineNumber: 28,
+                lineNumber: 29,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/ui/ExperienceStage.tsx",
-        lineNumber: 20,
+        lineNumber: 21,
         columnNumber: 5
     }, this);
 }
