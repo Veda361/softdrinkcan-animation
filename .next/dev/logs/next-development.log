@@ -1,3 +1,22 @@
-{"timestamp":"00:00:01.179","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:00:01.185","source":"Server","level":"LOG","message":"✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable."}
-{"timestamp":"00:00:01.189","source":"Server","level":"LOG","message":"✓ Generated upgrade instructions in AGENTS.md. Set `experimental.agentUpgrade: false` in next.config to disable."}
+{"timestamp":"00:00:01.016","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:11.071","source":"Server","level":"LOG","message":"○ Compiling / ..."}
+{"timestamp":"00:00:12.586","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:13.978","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:00:14.219","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\\u001b[39m\""}
+{"timestamp":"00:00:14.220","source":"Browser","level":"WARN","message":"THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead."}
+{"timestamp":"00:00:14.275","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\\u001b[39m\""}
+{"timestamp":"00:00:34.142","source":"Server","level":"LOG","message":"✓ Compiled in 179ms"}
+{"timestamp":"00:00:34.232","source":"Server","level":"LOG","message":"✓ Compiled in 32ms"}
+{"timestamp":"00:00:34.681","source":"Server","level":"LOG","message":"✓ Compiled in 386ms"}
+{"timestamp":"00:00:36.277","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:00:36.280","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mTHREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\\u001b[39m\""}
+{"timestamp":"00:00:36.281","source":"Browser","level":"WARN","message":"THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead."}
+{"timestamp":"00:00:36.285","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mTHREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\\u001b[39m\""}
+{"timestamp":"00:01:02.556","source":"Server","level":"LOG","message":"✓ Compiled in 146ms"}
+{"timestamp":"00:01:02.641","source":"Server","level":"LOG","message":"✓ Compiled in 39ms"}
+{"timestamp":"00:01:02.739","source":"Server","level":"LOG","message":"✓ Compiled in 57ms"}
+{"timestamp":"00:01:02.802","source":"Server","level":"LOG","message":"✓ Compiled in 23ms"}
+{"timestamp":"00:03:41.727","source":"Server","level":"LOG","message":"✓ Compiled in 28ms"}
+{"timestamp":"00:03:41.844","source":"Server","level":"LOG","message":"✓ Compiled in 52ms"}
+{"timestamp":"00:04:16.376","source":"Server","level":"LOG","message":"✓ Compiled in 526ms"}
+{"timestamp":"00:04:16.439","source":"Server","level":"LOG","message":"✓ Compiled in 13ms"}

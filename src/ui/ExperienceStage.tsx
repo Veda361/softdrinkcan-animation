@@ -17,12 +17,15 @@ const ExperienceCanvas = dynamic(
 
 export function ExperienceStage() {
   return (
-    <div className="stage-shell">
-      <div className="canvas-layer">
-        <ExperienceCanvas />
+    <>
+      <div className="stage-shell">
+        <div className="canvas-layer">
+          <ExperienceCanvas />
+        </div>
+        <ExperienceHUD />
       </div>
-      <ExperienceHUD />
-    </div>
+      {/* ScrollTrigger 6-chapter storytelling track */}
+      <div id="scroll-story-track" className="scroll-story-track" aria-hidden="true" />
+    </>
   );
 }
-

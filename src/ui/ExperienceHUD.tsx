@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { FLAVOURS, getFlavourById } from '@/config/flavours';
+import { getHotspotById } from '@/config/hotspots';
 import { useExperienceStore, type CameraPreset } from '@/state/experienceStore';
 
 const CAMERA_PRESETS: Array<{ id: CameraPreset; label: string }> = [
@@ -11,18 +12,33 @@ const CAMERA_PRESETS: Array<{ id: CameraPreset; label: string }> = [
   { id: 'macro', label: 'Macro' },
 ];
 
+const CHAPTER_LABELS = [
+  '01 Reveal',
+  '02 Claw Detail',
+  '03 Aluminium & Mist',
+  '04 360° Showcase',
+  '05 Flavour World',
+  '06 Hero Finish',
+];
+
 export function ExperienceHUD() {
   const activeFlavourId = useExperienceStore((s) => s.activeFlavourId);
   const transitionPhase = useExperienceStore((s) => s.transitionPhase);
   const cameraPreset = useExperienceStore((s) => s.cameraPreset);
+  const activeHotspotId = useExperienceStore((s) => s.activeHotspotId);
+  const activeChapter = useExperienceStore((s) => s.activeChapter);
   const qualityTier = useExperienceStore((s) => s.qualityTier);
   const assetStatus = useExperienceStore((s) => s.assetStatus);
   const renderStats = useExperienceStore((s) => s.renderStats);
   const selectFlavour = useExperienceStore((s) => s.selectFlavour);
   const setCameraPreset = useExperienceStore((s) => s.setCameraPreset);
+  const selectHotspot = useExperienceStore((s) => s.selectHotspot);
+  const triggerPullTab = useExperienceStore((s) => s.triggerPullTab);
+  const triggerResetView = useExperienceStore((s) => s.triggerResetView);
   const setReducedMotion = useExperienceStore((s) => s.setReducedMotion);
 
   const flavour = getFlavourById(activeFlavourId);
+  const activeHotspot = getHotspotById(activeHotspotId);
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -86,10 +102,41 @@ export function ExperienceHUD() {
             </div>
           ) : null}
         </section>
+
+        {activeHotspot ? (
+          <aside className="hotspot-card" aria-label="Component inspection">
+            <div className="hotspot-card-header">
+              <span className="hotspot-badge">{activeHotspot.componentName}</span>
+              <button
+                type="button"
+                className="hotspot-close"
+                aria-label="Close component inspection"
+                onClick={() => selectHotspot(null)}
+              >
+                Close
+              </button>
+            </div>
+            <h2 className="hotspot-title">{activeHotspot.label}</h2>
+            <p className="hotspot-summary">{activeHotspot.summary}</p>
+            <p className="hotspot-spec">{activeHotspot.specDetail}</p>
+            {activeHotspot.id === 'pull-tab' ? (
+              <button
+                type="button"
+                className="hotspot-action"
+                onClick={triggerPullTab}
+              >
+                Actuate Pull Tab
+              </button>
+            ) : null}
+          </aside>
+        ) : null}
       </main>
 
       <footer className="hud-footer">
-        <div className="camera-switcher" role="group" aria-label="Camera angle">
+        <div className="chapter-indicator" aria-label="Story chapter">
+          {CHAPTER_LABELS[activeChapter] ?? CHAPTER_LABELS[0]}
+        </div>
+        <div className="camera-switcher" role="group" aria-label="Camera angle and interaction">
           {CAMERA_PRESETS.map((preset) => (
             <button
               key={preset.id}
@@ -100,6 +147,20 @@ export function ExperienceHUD() {
               {preset.label}
             </button>
           ))}
+          <button
+            type="button"
+            className="camera-pill"
+            onClick={triggerPullTab}
+          >
+            Pull Tab
+          </button>
+          <button
+            type="button"
+            className="camera-pill"
+            onClick={triggerResetView}
+          >
+            Reset View
+          </button>
         </div>
         <nav className="flavour-switcher" aria-label="Select flavour">
           {FLAVOURS.map((item) => {

@@ -13,8 +13,8 @@
 html,
 body {
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
+  overflow-x: hidden;
   background: #07090d;
   color: var(--text-primary);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
@@ -23,10 +23,27 @@ body {
 }
 
 .stage-shell {
-  position: relative;
+  position: fixed;
+  inset: 0;
   width: 100vw;
   height: 100dvh;
   overflow: hidden;
+  z-index: 1;
+}
+
+.scroll-story-track {
+  position: relative;
+  width: 100%;
+  height: 450dvh;
+  pointer-events: none;
+}
+
+.chapter-indicator {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.6;
 }
 
 .canvas-layer {
@@ -99,7 +116,112 @@ body {
 .hud-main {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+}
+
+.hero-copy {
   max-width: 28rem;
+}
+
+.hotspot-pin {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  border-radius: 50%;
+  background: rgba(8, 10, 14, 0.78);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.hotspot-pin:hover,
+.hotspot-pin:focus-visible {
+  transform: scale(1.15);
+  border-color: var(--accent-primary);
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.hotspot-pin.is-active {
+  background: var(--accent-primary);
+  color: #07080b;
+  border-color: #ffffff;
+}
+
+.hotspot-card {
+  max-width: 20rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.75rem;
+  background: rgba(8, 10, 14, 0.82);
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+
+.hotspot-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.hotspot-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent-primary);
+}
+
+.hotspot-close,
+.hotspot-action {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hotspot-action {
+  margin-top: 0.75rem;
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.hotspot-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+}
+
+.hotspot-summary {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  opacity: 0.85;
+  margin-bottom: 0.5rem;
+}
+
+.hotspot-spec {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+}
+
+.camera-pill:focus-visible,
+.flavour-pill:focus-visible,
+.hotspot-close:focus-visible,
+.hotspot-action:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
 }
 
 .hero-edition {

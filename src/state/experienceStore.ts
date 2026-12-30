@@ -11,8 +11,13 @@ interface ExperienceState {
   pendingFlavourId: string | null;
   transitionPhase: TransitionPhase;
   cameraPreset: CameraPreset;
+  activeHotspotId: string | null;
   qualityTier: QualityTier;
   reducedMotion: boolean;
+  openingPlayed: boolean;
+  pullTabSignal: number;
+  resetViewSignal: number;
+  activeChapter: number;
   assetStatus: 'loading' | 'ready' | 'missing-glb' | 'error';
   assetErrorMessage: string | null;
   renderStats: { calls: number; triangles: number; textures: number };
@@ -21,6 +26,11 @@ interface ExperienceState {
   commitPendingFlavour: () => void;
   setTransitionPhase: (phase: TransitionPhase) => void;
   setCameraPreset: (preset: CameraPreset) => void;
+  selectHotspot: (id: string | null) => void;
+  setOpeningPlayed: (played: boolean) => void;
+  triggerPullTab: () => void;
+  triggerResetView: () => void;
+  setActiveChapter: (chapter: number) => void;
   setQualityTier: (tier: QualityTier) => void;
   setReducedMotion: (reduced: boolean) => void;
   setAssetStatus: (
@@ -35,9 +45,14 @@ export const useExperienceStore = create<ExperienceState>((set, get) => ({
   activeFlavourId: DEFAULT_FLAVOUR_ID,
   pendingFlavourId: null,
   transitionPhase: 'idle',
-  cameraPreset: 'front',
+  cameraPreset: 'three-quarter',
+  activeHotspotId: null,
   qualityTier: 'high',
   reducedMotion: false,
+  openingPlayed: false,
+  pullTabSignal: 0,
+  resetViewSignal: 0,
+  activeChapter: 0,
   assetStatus: 'loading',
   assetErrorMessage: null,
   renderStats: { calls: 0, triangles: 0, textures: 0 },
@@ -61,7 +76,17 @@ export const useExperienceStore = create<ExperienceState>((set, get) => ({
   },
 
   setTransitionPhase: (phase) => set({ transitionPhase: phase }),
-  setCameraPreset: (cameraPreset) => set({ cameraPreset }),
+  setCameraPreset: (cameraPreset) => set({ cameraPreset, activeHotspotId: null }),
+  selectHotspot: (activeHotspotId) => set({ activeHotspotId }),
+  setOpeningPlayed: (openingPlayed) => set({ openingPlayed }),
+  triggerPullTab: () => set((s) => ({ pullTabSignal: s.pullTabSignal + 1 })),
+  triggerResetView: () =>
+    set((s) => ({
+      cameraPreset: 'three-quarter',
+      activeHotspotId: null,
+      resetViewSignal: s.resetViewSignal + 1,
+    })),
+  setActiveChapter: (activeChapter) => set({ activeChapter }),
   setQualityTier: (qualityTier) => set({ qualityTier }),
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),
   setAssetStatus: (assetStatus, assetErrorMessage = null) =>
