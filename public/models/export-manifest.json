@@ -1,0 +1,60 @@
+{
+  "masterModel": "/models/monster-master-can.glb",
+  "masterModelBytes": 321060,
+  "nodes": [
+    "Can_Root",
+    "Can_Body",
+    "Can_TopRim",
+    "Can_PullTab",
+    "Can_Condensation",
+    "Can_ClawEmblem"
+  ],
+  "materials": [
+    "Mat_Can_Label",
+    "Mat_Can_Metal",
+    "Mat_Can_Claw",
+    "Mat_Condensation"
+  ],
+  "sharedTextures": {
+    "condensation_albedo_v2.webp": "/textures/shared/condensation_albedo_v2.webp",
+    "condensation_normal_v2.webp": "/textures/shared/condensation_normal_v2.webp",
+    "condensation_roughness_v2.webp": "/textures/shared/condensation_roughness_v2.webp",
+    "metal_brushed_albedo.webp": "/textures/shared/metal_brushed_albedo.webp",
+    "metal_brushed_normal.webp": "/textures/shared/metal_brushed_normal.webp",
+    "metal_brushed_roughness.webp": "/textures/shared/metal_brushed_roughness.webp",
+    "claw_normal.webp": "/textures/shared/claw_normal.webp",
+    "claw_roughness.webp": "/textures/shared/claw_roughness.webp"
+  },
+  "flavours": {
+    "ultra_peachy_keen": {
+      "label_albedo": "/textures/flavours/ultra_peachy_keen/label_albedo.webp",
+      "label_normal": "/textures/flavours/ultra_peachy_keen/label_normal.webp",
+      "claw_albedo": "/textures/flavours/ultra_peachy_keen/claw_albedo.webp",
+      "label_metallic_roughness": "/textures/flavours/ultra_peachy_keen/label_metallic_roughness.webp"
+    },
+    "ultra_fantasy_ruby_red": {
+      "label_albedo": "/textures/flavours/ultra_fantasy_ruby_red/label_albedo.webp",
+      "label_normal": "/textures/flavours/ultra_fantasy_ruby_red/label_normal.webp",
+      "claw_albedo": "/textures/flavours/ultra_fantasy_ruby_red/claw_albedo.webp",
+      "label_metallic_roughness": "/textures/flavours/ultra_fantasy_ruby_red/label_metallic_roughness.webp"
+    },
+    "original_green": {
+      "label_albedo": "/textures/flavours/original_green/label_albedo.webp",
+      "label_normal": "/textures/flavours/original_green/label_normal.webp",
+      "claw_albedo": "/textures/flavours/original_green/claw_albedo.webp",
+      "label_metallic_roughness": "/textures/flavours/original_green/label_metallic_roughness.webp"
+    },
+    "ultra_white": {
+      "label_albedo": "/textures/flavours/ultra_white/label_albedo.webp",
+      "label_normal": "/textures/flavours/ultra_white/label_normal.webp",
+      "claw_albedo": "/textures/flavours/ultra_white/claw_albedo.webp",
+      "label_metallic_roughness": "/textures/flavours/ultra_white/label_metallic_roughness.webp"
+    },
+    "blue_edition": {
+      "label_albedo": "/textures/flavours/blue_edition/label_albedo.webp",
+      "label_normal": "/textures/flavours/blue_edition/label_normal.webp",
+      "claw_albedo": "/textures/flavours/blue_edition/claw_albedo.webp",
+      "label_metallic_roughness": "/textures/flavours/blue_edition/label_metallic_roughness.webp"
+    }
+  }
+}

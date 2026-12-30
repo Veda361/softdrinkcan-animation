@@ -1,24 +1,26 @@
 import type { FlavourConfig } from './schema';
-import { zeroUltra } from './variants/zero-ultra';
 import { ultraPeachyKeen } from './variants/ultra-peachy-keen';
 import { ultraFantasyRubyRed } from './variants/ultra-fantasy-ruby-red';
-import { pandoraEdition } from './variants/pandora-edition';
+import { originalGreen } from './variants/original-green';
+import { zeroUltra } from './variants/zero-ultra';
+import { blueEdition } from './variants/blue-edition';
 
 export const FLAVOURS: FlavourConfig[] = [
-  zeroUltra,
   ultraPeachyKeen,
   ultraFantasyRubyRed,
-  pandoraEdition,
+  originalGreen,
+  zeroUltra,
+  blueEdition,
 ];
 
-export const DEFAULT_FLAVOUR_ID = zeroUltra.id;
+export const DEFAULT_FLAVOUR_ID = ultraPeachyKeen.id;
 
 const flavourMap = new Map<string, FlavourConfig>(
   FLAVOURS.map((flavour) => [flavour.id, flavour])
 );
 
 export function getFlavourById(id: string): FlavourConfig {
-  return flavourMap.get(id) ?? zeroUltra;
+  return flavourMap.get(id) ?? ultraPeachyKeen;
 }
 
 export function getAdjacentFlavours(id: string): FlavourConfig[] {

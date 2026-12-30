@@ -1,11 +1,25 @@
 'use client';
 
-import React, { Component, useEffect } from 'react';
+import React, { Component, useEffect, useMemo } from 'react';
 import { useGLTF } from '@react-three/drei';
+import type * as THREE from 'three';
 import type { FlavourConfig } from '@/config/flavours/schema';
 import { getAdjacentFlavours } from '@/config/flavours';
-import { applyFlavourMaterialOverrides } from '@/scene/materials/canMaterials';
+import {
+  applyFlavourMaterialOverrides,
+  disposeCachedTextures,
+  preloadFlavourTextures,
+} from '@/scene/materials/canMaterials';
 import { useExperienceStore } from '@/state/experienceStore';
+
+export interface CanRigHandles {
+  canRoot: THREE.Object3D | null;
+  canBody: THREE.Object3D | null;
+  canTopRim: THREE.Object3D | null;
+  canPullTab: THREE.Object3D | null;
+  canCondensation: THREE.Object3D | null;
+  canClawEmblem: THREE.Object3D | null;
+}
 
 interface ModelErrorBoundaryProps {
   flavourId: string;
@@ -27,17 +41,6 @@ class ModelErrorBoundary extends Component<
     return { hasError: true };
   }
 
-  static getDerivedStateFromProps(
-    nextProps: ModelErrorBoundaryProps,
-    prevState: ModelErrorBoundaryState
-  ): ModelErrorBoundaryState | null {
-    // Reset error boundary when switching to a different flavour
-    if (prevState.hasError && nextProps.flavourId) {
-      return null;
-    }
-    return null;
-  }
-
   componentDidCatch(error: Error): void {
     useExperienceStore
       .getState()
@@ -55,35 +58,84 @@ class ModelErrorBoundary extends Component<
   }
 }
 
-function LoadedCanModel({ flavour }: { flavour: FlavourConfig }) {
+function LoadedCanModel({
+  flavour,
+  onRigReady,
+}: {
+  flavour: FlavourConfig;
+  onRigReady?: (handles: CanRigHandles) => void;
+}) {
   const gltf = useGLTF(flavour.assets.canGlb);
   const setAssetStatus = useExperienceStore((s) => s.setAssetStatus);
 
+  const handles = useMemo<CanRigHandles>(() => {
+    const scene = gltf.scene;
+    const canCondensation = scene.getObjectByName('Can_Condensation') ?? null;
+
+    scene.traverse((obj) => {
+      if ((obj as THREE.Mesh).isMesh) {
+        const isCondensation = obj.name === 'Can_Condensation';
+        obj.castShadow = !isCondensation;
+        obj.receiveShadow = !isCondensation;
+      }
+    });
+
+    return {
+      canRoot: scene.getObjectByName('Can_Root') ?? scene,
+      canBody: scene.getObjectByName('Can_Body') ?? null,
+      canTopRim: scene.getObjectByName('Can_TopRim') ?? null,
+      canPullTab: scene.getObjectByName('Can_PullTab') ?? null,
+      canCondensation,
+      canClawEmblem: scene.getObjectByName('Can_ClawEmblem') ?? null,
+    };
+  }, [gltf.scene]);
+
   useEffect(() => {
-    applyFlavourMaterialOverrides(gltf.materials, flavour.materials);
-    setAssetStatus('ready', null);
-  }, [gltf, flavour.materials, setAssetStatus]);
+    onRigReady?.(handles);
+  }, [handles, onRigReady]);
+
+  useEffect(() => {
+    let cancelled = false;
+    applyFlavourMaterialOverrides(
+      gltf.materials,
+      flavour.materials,
+      flavour.assets,
+      () => cancelled
+    )
+      .then(() => {
+        if (!cancelled) setAssetStatus('ready', null);
+      })
+      .catch((err: Error) => {
+        if (!cancelled) setAssetStatus('error', err.message);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [gltf.materials, flavour.materials, flavour.assets, setAssetStatus]);
 
   return <primitive object={gltf.scene} />;
 }
 
-function LoadedPropsModel({ propsGlb }: { propsGlb: string }) {
-  const gltf = useGLTF(propsGlb);
-  return <primitive object={gltf.scene} />;
-}
+export function ProductAssembly({
+  flavour,
+  onRigReady,
+}: {
+  flavour: FlavourConfig;
+  onRigReady?: (handles: CanRigHandles) => void;
+}) {
+  useEffect(() => {
+    return () => {
+      disposeCachedTextures();
+    };
+  }, []);
 
-export function ProductAssembly({ flavour }: { flavour: FlavourConfig }) {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const adjacent = getAdjacentFlavours(flavour.id);
     const preload = () => {
       adjacent.forEach((f) => {
-        // Preload only when browser is idle; errors are ignored here
-        try {
-          useGLTF.preload(f.assets.canGlb);
-        } catch {
-          // Handled on mount by ModelErrorBoundary if asset is absent
-        }
+        preloadFlavourTextures(f.assets);
       });
     };
 
@@ -91,16 +143,17 @@ export function ProductAssembly({ flavour }: { flavour: FlavourConfig }) {
       const id = window.requestIdleCallback(preload);
       return () => window.cancelIdleCallback(id);
     }
-    const timer = setTimeout(preload, 400);
+    const timer = setTimeout(preload, 350);
     return () => clearTimeout(timer);
   }, [flavour.id]);
 
   return (
-    <ModelErrorBoundary key={flavour.id} flavourId={flavour.id} canGlb={flavour.assets.canGlb}>
-      <LoadedCanModel flavour={flavour} />
-      {flavour.assets.propsGlb ? (
-        <LoadedPropsModel propsGlb={flavour.assets.propsGlb} />
-      ) : null}
+    <ModelErrorBoundary
+      key={flavour.assets.canGlb}
+      flavourId={flavour.id}
+      canGlb={flavour.assets.canGlb}
+    >
+      <LoadedCanModel flavour={flavour} onRigReady={onRigReady} />
     </ModelErrorBoundary>
   );
 }

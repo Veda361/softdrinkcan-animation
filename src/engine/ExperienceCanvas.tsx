@@ -20,11 +20,14 @@ export function ExperienceCanvas() {
     );
   }
 
+  const dpr: [number, number] =
+    qualityTier === 'high' ? [1, 2] : qualityTier === 'medium' ? [1, 1.5] : [1, 1];
+
   return (
     <Canvas
       shadows={qualityTier !== 'low'}
-      dpr={[1, 2]}
-      camera={{ fov: 35, near: 0.05, far: 25, position: [0, 0.02, 0.36] }}
+      dpr={dpr}
+      camera={{ fov: 35, near: 0.02, far: 25, position: [0, 0.015, 0.35] }}
       gl={{
         antialias: true,
         powerPreference: 'high-performance',
@@ -44,3 +47,4 @@ export function ExperienceCanvas() {
     </Canvas>
   );
 }
+

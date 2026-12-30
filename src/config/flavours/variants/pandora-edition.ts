@@ -51,3 +51,4 @@ export const pandoraEdition: FlavourConfig = {
     ],
   },
 };
+

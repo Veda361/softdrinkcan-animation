@@ -19,8 +19,10 @@ export interface FlavourAssets {
   textures?: {
     albedo?: string;
     roughness?: string;
+    metallicRoughness?: string;
     normal?: string;
     emissive?: string;
+    clawAlbedo?: string;
   };
 }
 
@@ -77,3 +79,4 @@ export interface FlavourConfig {
   motion: FlavourMotion;
   ui: FlavourUI;
 }
+

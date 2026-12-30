@@ -2,14 +2,24 @@
 
 import { useEffect } from 'react';
 import { FLAVOURS, getFlavourById } from '@/config/flavours';
-import { useExperienceStore } from '@/state/experienceStore';
+import { useExperienceStore, type CameraPreset } from '@/state/experienceStore';
+
+const CAMERA_PRESETS: Array<{ id: CameraPreset; label: string }> = [
+  { id: 'front', label: 'Front' },
+  { id: 'three-quarter', label: '3/4' },
+  { id: 'side', label: 'Side' },
+  { id: 'macro', label: 'Macro' },
+];
 
 export function ExperienceHUD() {
   const activeFlavourId = useExperienceStore((s) => s.activeFlavourId);
   const transitionPhase = useExperienceStore((s) => s.transitionPhase);
+  const cameraPreset = useExperienceStore((s) => s.cameraPreset);
   const qualityTier = useExperienceStore((s) => s.qualityTier);
   const assetStatus = useExperienceStore((s) => s.assetStatus);
+  const renderStats = useExperienceStore((s) => s.renderStats);
   const selectFlavour = useExperienceStore((s) => s.selectFlavour);
+  const setCameraPreset = useExperienceStore((s) => s.setCameraPreset);
   const setReducedMotion = useExperienceStore((s) => s.setReducedMotion);
 
   const flavour = getFlavourById(activeFlavourId);
@@ -41,6 +51,9 @@ export function ExperienceHUD() {
         <div className="engine-telemetry" aria-label="Render status">
           <span>QUALITY: {qualityTier.toUpperCase()}</span>
           <span>ASSET: {assetStatus.toUpperCase()}</span>
+          <span>CALLS: {renderStats.calls}</span>
+          <span>TRIS: {renderStats.triangles}</span>
+          <span>TEX: {renderStats.textures}</span>
         </div>
       </header>
 
@@ -76,6 +89,18 @@ export function ExperienceHUD() {
       </main>
 
       <footer className="hud-footer">
+        <div className="camera-switcher" role="group" aria-label="Camera angle">
+          {CAMERA_PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              className={`camera-pill ${cameraPreset === preset.id ? 'is-active' : ''}`}
+              onClick={() => setCameraPreset(preset.id)}
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
         <nav className="flavour-switcher" aria-label="Select flavour">
           {FLAVOURS.map((item) => {
             const isActive = item.id === activeFlavourId;
@@ -105,3 +130,4 @@ export function ExperienceHUD() {
     </div>
   );
 }
+
