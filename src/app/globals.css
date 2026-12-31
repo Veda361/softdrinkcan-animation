@@ -1295,6 +1295,7 @@ body {
   stroke-width: 0.28;
   stroke-linecap: round;
   stroke-linejoin: round;
+  shape-rendering: geometricPrecision;
   filter: drop-shadow(0 0 3px rgba(139, 92, 246, 0.55));
 }
 
@@ -1763,9 +1764,9 @@ body {
 }
 
 .zyntra-character-img {
-  height: 82vh;
+  height: min(82vh, 1180px);
   width: auto;
-  max-width: 88vw;
+  max-width: min(88vw, 1560px);
   object-fit: contain;
   transform: scale(1.06);
   -webkit-mask-image: radial-gradient(ellipse 76% 78% at 50% 48%, rgba(0, 0, 0, 0.28) 22%, #000 55%, transparent 92%);

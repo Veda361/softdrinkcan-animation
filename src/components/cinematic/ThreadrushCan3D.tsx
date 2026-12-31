@@ -1,7 +1,7 @@
 'use client';
 
 import React, { Suspense, useEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 
@@ -19,75 +19,81 @@ export const sharedThreadrush3DState = {
   reducedMotion: false,
 };
 
-function createThreadrushLabelTexture(): THREE.CanvasTexture {
+function createThreadrushLabelTexture(maxAnisotropy = 8): THREE.CanvasTexture {
+  const size = 2048;
   const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 1024;
+  canvas.width = size;
+  canvas.height = size;
   const ctx = canvas.getContext('2d')!;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
   // Base metallic dark-blue -> racing-red gradient
-  const bg = ctx.createLinearGradient(0, 0, 1024, 1024);
+  const bg = ctx.createLinearGradient(0, 0, size, size);
   bg.addColorStop(0, '#070b1a');
   bg.addColorStop(0.32, '#1d4ed8');
   bg.addColorStop(0.52, '#09090f');
   bg.addColorStop(0.74, '#b91c1c');
   bg.addColorStop(1, '#070b1a');
   ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 1024, 1024);
+  ctx.fillRect(0, 0, size, size);
 
   // Diagonal cyber-web geometric lines
   ctx.strokeStyle = 'rgba(226, 232, 240, 0.22)';
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 4;
   for (let i = -4; i <= 12; i++) {
     ctx.beginPath();
-    ctx.moveTo(i * 110, 0);
-    ctx.lineTo(i * 110 + 340, 1024);
+    ctx.moveTo(i * 220, 0);
+    ctx.lineTo(i * 220 + 680, size);
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.moveTo(i * 110 + 340, 0);
-    ctx.lineTo(i * 110, 1024);
+    ctx.moveTo(i * 220 + 680, 0);
+    ctx.lineTo(i * 220, size);
     ctx.stroke();
   }
 
   // Metallic silver top & bottom trim bands
-  const silver = ctx.createLinearGradient(0, 0, 1024, 0);
+  const silver = ctx.createLinearGradient(0, 0, size, 0);
   silver.addColorStop(0, '#94a3b8');
   silver.addColorStop(0.5, '#f8fafc');
   silver.addColorStop(1, '#94a3b8');
   ctx.fillStyle = silver;
-  ctx.fillRect(0, 90, 1024, 10);
-  ctx.fillRect(0, 920, 1024, 10);
+  ctx.fillRect(0, 180, size, 20);
+  ctx.fillRect(0, 1840, size, 20);
 
-  // Front-facing ZYNTRA THREADRUSH wordmark centered at U = 0.5 (x = 512)
+  // Front-facing ZYNTRA THREADRUSH wordmark centered at U = 0.5 (x = 1024)
   ctx.textAlign = 'center';
   ctx.fillStyle = '#f8fafc';
-  ctx.font = '800 94px Impact, "Arial Narrow", sans-serif';
-  ctx.fillText('ZYNTRA', 512, 320);
+  ctx.font = '800 188px Impact, "Arial Narrow", sans-serif';
+  ctx.fillText('ZYNTRA', 1024, 640);
 
   ctx.fillStyle = '#60a5fa';
-  ctx.font = '700 32px Impact, "Arial Narrow", sans-serif';
-  ctx.fillText('THREADRUSH', 512, 372);
+  ctx.font = '700 64px Impact, "Arial Narrow", sans-serif';
+  ctx.fillText('THREADRUSH', 1024, 744);
 
   // Stylized cyber emblem diamond in center
   ctx.strokeStyle = '#ef4444';
-  ctx.lineWidth = 6;
+  ctx.lineWidth = 12;
   ctx.beginPath();
-  ctx.moveTo(512, 430);
-  ctx.lineTo(590, 540);
-  ctx.lineTo(512, 650);
-  ctx.lineTo(434, 540);
+  ctx.moveTo(1024, 860);
+  ctx.lineTo(1180, 1080);
+  ctx.lineTo(1024, 1300);
+  ctx.lineTo(868, 1080);
   ctx.closePath();
   ctx.stroke();
 
   ctx.fillStyle = '#e2e8f0';
-  ctx.font = '700 30px sans-serif';
-  ctx.fillText('WILD CHERRY + BLUE RASPBERRY', 512, 820);
+  ctx.font = '700 60px sans-serif';
+  ctx.fillText('WILD CHERRY + BLUE RASPBERRY', 1024, 1640);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.flipY = false;
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.anisotropy = maxAnisotropy;
   tex.needsUpdate = true;
   return tex;
 }
@@ -95,8 +101,12 @@ function createThreadrushLabelTexture(): THREE.CanvasTexture {
 function ThreadrushCanMesh() {
   const gltf = useGLTF('/models/monster-master-can.glb');
   const pivotRef = useRef<THREE.Group>(null);
+  const { gl } = useThree();
 
-  const labelTex = useMemo(() => createThreadrushLabelTexture(), []);
+  const labelTex = useMemo(() => {
+    const maxAniso = Math.min(8, gl.capabilities.getMaxAnisotropy());
+    return createThreadrushLabelTexture(maxAniso);
+  }, [gl]);
 
   const canScene = useMemo(() => {
     const cloned = gltf.scene.clone(true);
@@ -226,13 +236,19 @@ export function ThreadrushCan3D({
         frameloop={isActive ? 'always' : 'demand'}
         dpr={[1, 2]}
         camera={{ position: [0.04, 0.02, 0.34], fov: 35, near: 0.02, far: 10 }}
-        gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
+        gl={{
+          alpha: true,
+          antialias: true,
+          powerPreference: 'high-performance',
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.06,
+        }}
       >
         <ambientLight intensity={0.45} color="#cbd5e1" />
         <directionalLight position={[1.5, 2.2, 2.5]} intensity={2.1} color="#f8fafc" />
         <spotLight position={[-2.2, 1.0, -1.2]} intensity={3.2} color="#ef4444" angle={0.6} />
         <spotLight position={[2.2, 1.0, -1.2]} intensity={3.2} color="#3b82f6" angle={0.6} />
-        <Environment resolution={128}>
+        <Environment resolution={256}>
           <Lightformer intensity={2.2} position={[2, 3, 2]} scale={[4, 4, 1]} color="#f8fafc" />
           <Lightformer intensity={1.8} position={[-3, 0.5, -1]} scale={[3, 4, 1]} color="#ef4444" />
           <Lightformer intensity={1.8} position={[3, 0.5, -1]} scale={[3, 4, 1]} color="#3b82f6" />
