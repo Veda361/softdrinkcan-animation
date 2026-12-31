@@ -18,6 +18,7 @@ export function ZyntraVideoStage({
   can3DRef,
   isMobile,
   isActive,
+  isCan3DVisible,
   videoStatus,
   setAnnotationRefs,
   onExploreClick,
@@ -31,6 +32,7 @@ export function ZyntraVideoStage({
   can3DRef: React.RefObject<HTMLDivElement | null>;
   isMobile: boolean;
   isActive: boolean;
+  isCan3DVisible: boolean;
   videoStatus: 'loading' | 'ready' | 'stalled' | 'error';
   setAnnotationRefs: (index: number) => (refs: SpecialityAnnotationRefs) => void;
   onExploreClick: (targetId: string) => void;
@@ -98,8 +100,8 @@ export function ZyntraVideoStage({
 
       <div className="zyntra-vignette" aria-hidden="true" />
 
-      {edition.id === 'threadrush' ? (
-        <ThreadrushCan3D containerRef={can3DRef} isActive={isActive} />
+      {edition.id === 'threadrush' && isActive ? (
+        <ThreadrushCan3D containerRef={can3DRef} isActive={isActive} isVisible={isCan3DVisible} />
       ) : null}
 
       <div ref={finalHeroRef} className="zyntra-final-hero" style={{ opacity: 0 }}>

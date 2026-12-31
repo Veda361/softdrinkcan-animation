@@ -1278,7 +1278,6 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  will-change: opacity;
 }
 
 .speciality-svg-layer {
@@ -1341,10 +1340,8 @@ body {
   position: absolute;
   width: clamp(12.5rem, 20vw, 17.5rem);
   padding: 0.85rem 1rem;
-  background: rgba(8, 7, 16, 0.78);
+  background: rgba(8, 7, 16, 0.9);
   border: 1px solid rgba(167, 139, 250, 0.35);
-  backdrop-filter: blur(12px);
-  will-change: transform;
 }
 
 .speciality-eyebrow {
@@ -1696,7 +1693,6 @@ body {
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  will-change: opacity;
 }
 
 .speciality-annotation .speciality-pointer-line {
@@ -1761,6 +1757,8 @@ body {
   pointer-events: none;
   overflow: hidden;
   mix-blend-mode: lighten;
+  transform: translate3d(0, 0, 0);
+  contain: layout style paint;
 }
 
 .zyntra-character-img {

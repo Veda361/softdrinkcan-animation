@@ -8,6 +8,7 @@ import { useExperienceStore } from '@/state/experienceStore';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
 let activeLenis: Lenis | null = null;
@@ -32,7 +33,8 @@ export function LenisScrollProvider({
   useEffect(() => {
     const lenis = new Lenis({
       autoRaf: false,
-      lerp: 0.1,
+      lerp: 0.14,
+      wheelMultiplier: 1.05,
       smoothWheel: !reducedMotion,
       syncTouch: false,
       overscroll: true,

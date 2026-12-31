@@ -1242,7 +1242,6 @@ html, body {
 
 .speciality-annotation {
   pointer-events: none;
-  will-change: opacity;
   position: absolute;
   inset: 0;
 }
@@ -1305,10 +1304,7 @@ html, body {
 }
 
 .speciality-label-box {
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  will-change: transform;
-  background: #080710c7;
+  background: #080710e6;
   border: 1px solid #a78bfa59;
   width: clamp(12.5rem, 20vw, 17.5rem);
   padding: .85rem 1rem;
@@ -1653,7 +1649,6 @@ html, body {
 .threadrush-3d-layer {
   z-index: 3;
   pointer-events: none;
-  will-change: opacity;
   position: absolute;
   inset: 0;
 }
@@ -1713,12 +1708,14 @@ html, body {
   z-index: 2;
   pointer-events: none;
   mix-blend-mode: lighten;
+  contain: layout style paint;
   justify-content: center;
   align-items: center;
   display: flex;
   position: absolute;
   inset: 0;
   overflow: hidden;
+  transform: translate3d(0, 0, 0);
 }
 
 .zyntra-character-img {

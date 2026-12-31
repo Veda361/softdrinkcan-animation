@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import type { EditionSpecialitySpec } from '@/config/zyntraEditions';
 
 export interface SpecialityAnnotationRefs {
@@ -24,26 +25,26 @@ export function SpecialityAnnotation({
   const elbowX = lp.x < spec.targetPos.x ? lp.x + 12 : lp.x - 4;
   const points = `${spec.targetPos.x},${spec.targetPos.y} ${elbowX},${lp.y + 4} ${lp.x + 4},${lp.y + 4}`;
 
-  let rootEl: HTMLDivElement | null = null;
-  let lineEl: SVGPolylineElement | null = null;
-  let markerEl: HTMLDivElement | null = null;
-  let labelEl: HTMLDivElement | null = null;
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const lineRef = useRef<SVGPolylineElement | null>(null);
+  const markerRef = useRef<HTMLDivElement | null>(null);
+  const labelRef = useRef<HTMLDivElement | null>(null);
 
-  const sync = () => {
+  useEffect(() => {
     setRefs({
-      root: rootEl,
-      line: lineEl,
-      marker: markerEl,
-      label: labelEl,
+      root: rootRef.current,
+      line: lineRef.current,
+      marker: markerRef.current,
+      label: labelRef.current,
     });
-  };
+    return () => {
+      setRefs({ root: null, line: null, marker: null, label: null });
+    };
+  }, [setRefs]);
 
   return (
     <div
-      ref={(el) => {
-        rootEl = el;
-        sync();
-      }}
+      ref={rootRef}
       className={`speciality-annotation is-${editionId}`}
       data-speciality-id={spec.id}
       style={
@@ -60,10 +61,7 @@ export function SpecialityAnnotation({
         aria-hidden="true"
       >
         <polyline
-          ref={(el) => {
-            lineEl = el;
-            sync();
-          }}
+          ref={lineRef}
           className="speciality-pointer-line"
           points={points}
           pathLength={100}
@@ -73,10 +71,7 @@ export function SpecialityAnnotation({
       </svg>
 
       <div
-        ref={(el) => {
-          markerEl = el;
-          sync();
-        }}
+        ref={markerRef}
         className={`speciality-marker ${spec.showFocusRing ? 'has-focus-ring' : ''}`}
         style={{
           left: `${spec.targetPos.x}%`,
@@ -89,10 +84,7 @@ export function SpecialityAnnotation({
       </div>
 
       <div
-        ref={(el) => {
-          labelEl = el;
-          sync();
-        }}
+        ref={labelRef}
         className="speciality-label-box"
         style={{
           left: `${lp.x}%`,
