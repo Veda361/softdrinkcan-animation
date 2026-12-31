@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { scrollToTargetId } from '@/components/cinematic/LenisScrollProvider';
 
 const NAV_ITEMS = [
   { id: 'zyntra-edition-original', label: 'Original' },
@@ -13,10 +14,7 @@ export function BrandNav() {
 
   const scrollToSection = (id: string) => {
     setMobileOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    scrollToTargetId(id);
   };
 
   return (

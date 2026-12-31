@@ -9,6 +9,7 @@ import {
 } from '@/config/zyntraEditions';
 import { useExperienceStore } from '@/state/experienceStore';
 import { evaluateSpecialityState } from '@/timelines/SpecialityTimeline';
+import { scrollToTargetId } from './LenisScrollProvider';
 import type { SpecialityAnnotationRefs } from './SpecialityAnnotation';
 import { sharedThreadrush3DState } from './ThreadrushCan3D';
 import { ZyntraVideoStage } from './ZyntraVideoStage';
@@ -329,8 +330,6 @@ function ZyntraEditionSection({
       },
     });
 
-    ScrollTrigger.refresh();
-
     return () => {
       destroyed = true;
       st.kill();
@@ -410,20 +409,17 @@ export function ZyntraHero() {
     };
   }, [setReducedMotion]);
 
+  useEffect(() => {
+    ScrollTrigger.refresh();
+  }, []);
+
   const handleExploreClick = useCallback((targetId: string) => {
-    const target = document.getElementById(targetId);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    scrollToTargetId(targetId);
   }, []);
 
   const handleSelectEdition = useCallback((editionId: 'original' | 'blackout' | 'threadrush') => {
     setActiveEditionId(editionId);
-    const el = document.getElementById(`zyntra-edition-${editionId}`);
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
+    scrollToTargetId(`zyntra-edition-${editionId}`);
   }, []);
 
   return (

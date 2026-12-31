@@ -98,7 +98,9 @@ export function ZyntraVideoStage({
 
       <div className="zyntra-vignette" aria-hidden="true" />
 
-      {edition.id === 'threadrush' ? <ThreadrushCan3D containerRef={can3DRef} /> : null}
+      {edition.id === 'threadrush' ? (
+        <ThreadrushCan3D containerRef={can3DRef} isActive={isActive} />
+      ) : null}
 
       <div ref={finalHeroRef} className="zyntra-final-hero" style={{ opacity: 0 }}>
         <p className="zyntra-final-kicker">{edition.finalHero.kicker}</p>

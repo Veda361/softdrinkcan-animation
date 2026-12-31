@@ -210,8 +210,10 @@ function ThreadrushCanMesh() {
 
 export function ThreadrushCan3D({
   containerRef,
+  isActive,
 }: {
   containerRef: React.RefObject<HTMLDivElement | null>;
+  isActive: boolean;
 }) {
   return (
     <div
@@ -221,6 +223,7 @@ export function ThreadrushCan3D({
       aria-hidden="true"
     >
       <Canvas
+        frameloop={isActive ? 'always' : 'demand'}
         dpr={[1, 2]}
         camera={{ position: [0.04, 0.02, 0.34], fov: 35, near: 0.02, far: 10 }}
         gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
