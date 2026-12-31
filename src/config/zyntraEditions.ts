@@ -9,6 +9,7 @@ export interface EditionSpecialitySpec {
   mobileLabelPos: { x: number; y: number };
   progressRange: [number, number];
   showFocusRing?: boolean;
+  accentColor?: string;
 }
 
 export interface ZyntraEditionTheme {
@@ -23,7 +24,7 @@ export interface ZyntraEditionTheme {
 }
 
 export interface ZyntraEditionConfig {
-  id: 'original' | 'blackout';
+  id: 'original' | 'blackout' | 'threadrush';
   numberLabel: string;
   productName: string;
   editionName: string;
@@ -196,6 +197,88 @@ export const ZYNTRA_EDITIONS: ZyntraEditionConfig[] = [
       kicker: 'EDITION 02 / BLACKCURRANT + DARK GRAPE',
       heading: 'BLACKOUT',
       subhead: 'MATTE BLACK · SILVER · DARK GRAPE',
+      ctaLabel: 'NEXT: THREADRUSH',
+      ctaTargetId: 'zyntra-edition-threadrush',
+    },
+  },
+  {
+    id: 'threadrush',
+    numberLabel: '03 / THREADRUSH',
+    productName: 'ZYNTRA',
+    editionName: 'THREADRUSH',
+    flavourConcept: 'Wild Cherry + Blue Raspberry',
+    videoSrc: '/cinematic-videos/zyntra-threadrush.mp4',
+    posterSrc: '/cinematic-videos/zyntra-threadrush-poster.jpg',
+    durationSeconds: 15.0,
+    theme: {
+      accent: '#3b82f6',
+      secondary: '#ef4444',
+      glow: 'rgba(59, 130, 246, 0.16)',
+      surface: 'rgba(8, 10, 18, 0.82)',
+      border: 'rgba(59, 130, 246, 0.38)',
+      text: '#f8fafc',
+      summaryText: '#93c5fd',
+      pointerStroke: '#ef4444',
+    },
+    specialities: [
+      {
+        id: 'wild-cherry',
+        indexLabel: '01 / PRIMARY FRUIT',
+        title: 'WILD CHERRY',
+        summary: 'Wild Cherry — [verified cherry flavour profile]',
+        description: 'Bold racing-red cherry essence suspended in the primary splash.',
+        targetPos: { x: 54, y: 52 },
+        labelPos: { x: 10, y: 22 },
+        mobileLabelPos: { x: 6, y: 18 },
+        progressRange: [0.65, 0.76],
+        showFocusRing: false,
+        accentColor: '#ef4444',
+      },
+      {
+        id: 'blue-raspberry',
+        indexLabel: '02 / ELECTRIC COUNTERPOINT',
+        title: 'BLUE RASPBERRY',
+        summary: 'Blue Raspberry — [verified raspberry flavour profile]',
+        description: 'Electric-blue raspberry burst balanced against metallic silver.',
+        targetPos: { x: 50, y: 52 },
+        labelPos: { x: 10, y: 24 },
+        mobileLabelPos: { x: 6, y: 20 },
+        progressRange: [0.76, 0.85],
+        showFocusRing: true,
+        accentColor: '#3b82f6',
+      },
+      {
+        id: 'caffeine',
+        indexLabel: '03 / STIMULANT',
+        title: 'CAFFEINE',
+        summary: 'Caffeine — [verified caffeine amount]',
+        description: 'High-velocity stimulant formulated for sustained focus.',
+        targetPos: { x: 22, y: 34 },
+        labelPos: { x: 10, y: 64 },
+        mobileLabelPos: { x: 6, y: 70 },
+        progressRange: [0.85, 0.90],
+        showFocusRing: false,
+        accentColor: '#e4e4e7',
+      },
+      {
+        id: 'b-vitamins',
+        indexLabel: '04 / MICRONUTRIENTS',
+        title: 'B VITAMINS',
+        summary: 'B Vitamins — [verified vitamin information]',
+        description: 'Dual red-blue micronutrient wave surrounding the Threadrush core.',
+        targetPos: { x: 34, y: 62 },
+        labelPos: { x: 10, y: 24 },
+        mobileLabelPos: { x: 6, y: 18 },
+        progressRange: [0.90, 0.94],
+        showFocusRing: false,
+        accentColor: '#f43f5e',
+      },
+    ],
+    finalHero: {
+      progressStart: 0.94,
+      kicker: 'EDITION 03 / WILD CHERRY + BLUE RASPBERRY',
+      heading: 'THREADRUSH',
+      subhead: 'RACING RED · ELECTRIC BLUE · SILVER',
       ctaLabel: 'RETURN TO ORIGINAL',
       ctaTargetId: 'zyntra-edition-original',
     },

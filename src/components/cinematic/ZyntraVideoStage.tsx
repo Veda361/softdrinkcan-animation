@@ -1,10 +1,13 @@
 'use client';
 
+import { ZYNTRA_CHARACTER_ASSETS } from '@/config/zyntraCharacterAssets';
 import type { ZyntraEditionConfig } from '@/config/zyntraEditions';
 import {
   SpecialityAnnotation,
   type SpecialityAnnotationRefs,
 } from './SpecialityAnnotation';
+import { ThreadrushCan3D } from './ThreadrushCan3D';
+import { ZyntraCharacterBackground } from './ZyntraCharacterBackground';
 
 export function ZyntraVideoStage({
   edition,
@@ -12,7 +15,7 @@ export function ZyntraVideoStage({
   activeEditionId,
   videoRef,
   finalHeroRef,
-  progressBarRef,
+  can3DRef,
   isMobile,
   setAnnotationRefs,
   onExploreClick,
@@ -20,18 +23,22 @@ export function ZyntraVideoStage({
 }: {
   edition: ZyntraEditionConfig;
   allEditions: ZyntraEditionConfig[];
-  activeEditionId: 'original' | 'blackout';
+  activeEditionId: 'original' | 'blackout' | 'threadrush';
   videoRef: React.RefObject<HTMLVideoElement | null>;
   finalHeroRef: React.RefObject<HTMLDivElement | null>;
-  progressBarRef: React.RefObject<HTMLDivElement | null>;
+  can3DRef: React.RefObject<HTMLDivElement | null>;
   isMobile: boolean;
   setAnnotationRefs: (index: number) => (refs: SpecialityAnnotationRefs) => void;
   onExploreClick: (targetId: string) => void;
-  onSelectEdition: (editionId: 'original' | 'blackout') => void;
+  onSelectEdition: (editionId: 'original' | 'blackout' | 'threadrush') => void;
 }) {
+  const characterAsset = ZYNTRA_CHARACTER_ASSETS[edition.id];
+
   return (
     <div className={`zyntra-hero-sticky is-${edition.id}`}>
       <div className="zyntra-ambient-backdrop" aria-hidden="true" />
+
+      <ZyntraCharacterBackground asset={characterAsset} isMobile={isMobile} />
 
       <div className="zyntra-edition-indicator" role="navigation" aria-label="Zyntra Editions">
         {allEditions.map((ed) => {
@@ -76,6 +83,8 @@ export function ZyntraVideoStage({
 
       <div className="zyntra-vignette" aria-hidden="true" />
 
+      {edition.id === 'threadrush' ? <ThreadrushCan3D containerRef={can3DRef} /> : null}
+
       <div ref={finalHeroRef} className="zyntra-final-hero" style={{ opacity: 0 }}>
         <p className="zyntra-final-kicker">{edition.finalHero.kicker}</p>
         <h1 className="zyntra-final-heading">{edition.finalHero.heading}</h1>
@@ -89,13 +98,10 @@ export function ZyntraVideoStage({
         </button>
       </div>
 
-      <div className="zyntra-scroll-hint">
-        <span className="zyntra-scroll-hint-text">
-          {edition.numberLabel} — SCROLL TO FRACTURE
-        </span>
-        <div className="zyntra-progress-track" aria-hidden="true">
-          <div ref={progressBarRef} className="zyntra-progress-fill" />
-        </div>
+      <div className="zyntra-bottom-right-brand" aria-hidden="true">
+        <span className="zyntra-br-line" />
+        <span className="zyntra-br-name">{characterAsset.bottomRightLabel}</span>
+        <span className="zyntra-br-sub">{characterAsset.bottomRightSub}</span>
       </div>
     </div>
   );

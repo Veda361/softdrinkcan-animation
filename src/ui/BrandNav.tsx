@@ -5,6 +5,7 @@ import { useState } from 'react';
 const NAV_ITEMS = [
   { id: 'zyntra-edition-original', label: 'Original' },
   { id: 'zyntra-edition-blackout', label: 'Blackout' },
+  { id: 'zyntra-edition-threadrush', label: 'Threadrush' },
 ];
 
 export function BrandNav() {
@@ -35,7 +36,6 @@ export function BrandNav() {
             aria-hidden="true"
           />
           <span className="brand-wordmark">ZYNTRA</span>
-          <span className="brand-submark">CYBER ENERGY</span>
         </a>
 
         <nav className="brand-links" aria-label="Primary navigation">

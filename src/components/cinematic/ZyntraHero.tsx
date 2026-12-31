@@ -10,6 +10,7 @@ import {
 import { useExperienceStore } from '@/state/experienceStore';
 import { evaluateSpecialityState } from '@/timelines/SpecialityTimeline';
 import type { SpecialityAnnotationRefs } from './SpecialityAnnotation';
+import { sharedThreadrush3DState } from './ThreadrushCan3D';
 import { ZyntraVideoStage } from './ZyntraVideoStage';
 
 if (typeof window !== 'undefined') {
@@ -28,17 +29,17 @@ function ZyntraEditionSection({
 }: {
   edition: ZyntraEditionConfig;
   allEditions: ZyntraEditionConfig[];
-  activeEditionId: 'original' | 'blackout';
+  activeEditionId: 'original' | 'blackout' | 'threadrush';
   isMobile: boolean;
   reducedMotion: boolean;
-  onEnterEdition: (id: 'original' | 'blackout') => void;
-  onSelectEdition: (id: 'original' | 'blackout') => void;
+  onEnterEdition: (id: 'original' | 'blackout' | 'threadrush') => void;
+  onSelectEdition: (id: 'original' | 'blackout' | 'threadrush') => void;
   onExploreClick: (targetId: string) => void;
 }) {
   const trackRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const finalHeroRef = useRef<HTMLDivElement | null>(null);
-  const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const can3DRef = useRef<HTMLDivElement | null>(null);
   const annotationRefs = useRef<Array<SpecialityAnnotationRefs>>([]);
 
   const setAnnotationRefs = useCallback(
@@ -92,10 +93,6 @@ function ZyntraEditionSection({
     };
 
     const updateOverlays = (p: number) => {
-      if (progressBarRef.current) {
-        progressBarRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
-      }
-
       edition.specialities.forEach((spec, idx) => {
         const refs = annotationRefs.current[idx];
         if (!refs?.root) return;
@@ -123,6 +120,21 @@ function ZyntraEditionSection({
           p < start ? 0 : Math.min(1, (p - start) / Math.max(0.01, 1 - start));
         finalHeroRef.current.style.opacity = heroOpacity.toFixed(3);
         finalHeroRef.current.style.pointerEvents = heroOpacity > 0.2 ? 'auto' : 'none';
+      }
+
+      if (edition.id === 'threadrush' && can3DRef.current) {
+        let canOpacity = 0;
+        if (p >= 0.63 && p <= 0.96) {
+          const fadeIn = Math.min(1, (p - 0.63) / 0.04);
+          const fadeOut = Math.min(1, (0.96 - p) / 0.03);
+          canOpacity = Math.min(fadeIn, fadeOut);
+        }
+        can3DRef.current.style.opacity = canOpacity.toFixed(3);
+        sharedThreadrush3DState.progress = p;
+        sharedThreadrush3DState.opacity = canOpacity;
+        sharedThreadrush3DState.visible = canOpacity > 0.02;
+        sharedThreadrush3DState.isMobile = isMobile;
+        sharedThreadrush3DState.reducedMotion = reducedMotion;
       }
     };
 
@@ -190,7 +202,7 @@ function ZyntraEditionSection({
       document.removeEventListener('visibilitychange', onVisibilityChange);
       ensurePaused();
     };
-  }, [edition, reducedMotion, onEnterEdition]);
+  }, [edition, isMobile, reducedMotion, onEnterEdition]);
 
   return (
     <section
@@ -217,7 +229,7 @@ function ZyntraEditionSection({
         activeEditionId={activeEditionId}
         videoRef={videoRef}
         finalHeroRef={finalHeroRef}
-        progressBarRef={progressBarRef}
+        can3DRef={can3DRef}
         isMobile={isMobile}
         setAnnotationRefs={setAnnotationRefs}
         onExploreClick={onExploreClick}
@@ -229,15 +241,24 @@ function ZyntraEditionSection({
 
 export function ZyntraHero() {
   const reducedMotion = useExperienceStore((s) => s.reducedMotion);
-  const [activeEditionId, setActiveEditionId] = useState<'original' | 'blackout'>('original');
+  const setReducedMotion = useExperienceStore((s) => s.setReducedMotion);
+  const [activeEditionId, setActiveEditionId] = useState<'original' | 'blackout' | 'threadrush'>('original');
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(media.matches);
+    const onMotionChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    media.addEventListener('change', onMotionChange);
+
     const check = () => setIsMobile(window.innerWidth <= 768);
     check();
     window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, []);
+    return () => {
+      media.removeEventListener('change', onMotionChange);
+      window.removeEventListener('resize', check);
+    };
+  }, [setReducedMotion]);
 
   const handleExploreClick = useCallback((targetId: string) => {
     const target = document.getElementById(targetId);
@@ -246,7 +267,7 @@ export function ZyntraHero() {
     }
   }, []);
 
-  const handleSelectEdition = useCallback((editionId: 'original' | 'blackout') => {
+  const handleSelectEdition = useCallback((editionId: 'original' | 'blackout' | 'threadrush') => {
     setActiveEditionId(editionId);
     const el = document.getElementById(`zyntra-edition-${editionId}`);
     if (el) {
@@ -278,6 +299,25 @@ export function ZyntraHero() {
 
       <ZyntraEditionSection
         edition={ZYNTRA_EDITIONS[1]}
+        allEditions={ZYNTRA_EDITIONS}
+        activeEditionId={activeEditionId}
+        isMobile={isMobile}
+        reducedMotion={reducedMotion}
+        onEnterEdition={setActiveEditionId}
+        onSelectEdition={handleSelectEdition}
+        onExploreClick={handleExploreClick}
+      />
+
+      <div id="zyntra-edition-transition-threadrush" className="zyntra-edition-bridge is-threadrush-bridge" aria-hidden="true">
+        <div className="zyntra-bridge-inner">
+          <p className="zyntra-bridge-kicker">EDITION 03 / HIGH-VELOCITY EDITION</p>
+          <h2 className="zyntra-bridge-title">THREADRUSH</h2>
+          <p className="zyntra-bridge-sub">WILD CHERRY · BLUE RASPBERRY · RACING RED</p>
+        </div>
+      </div>
+
+      <ZyntraEditionSection
+        edition={ZYNTRA_EDITIONS[2]}
         allEditions={ZYNTRA_EDITIONS}
         activeEditionId={activeEditionId}
         isMobile={isMobile}

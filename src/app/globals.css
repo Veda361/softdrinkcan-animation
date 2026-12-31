@@ -1683,3 +1683,237 @@ body {
     height: 60vh;
   }
 }
+
+/* Phase 6 — ZYNTRA THREADRUSH 3D Can & Red/Blue Accents */
+.zyntra-hero-sticky.is-threadrush .zyntra-ambient-backdrop {
+  background:
+    radial-gradient(ellipse 62% 52% at 44% 48%, rgba(239, 68, 68, 0.14) 0%, rgba(59, 130, 246, 0.12) 48%, #050508 100%);
+}
+
+.threadrush-3d-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.speciality-annotation .speciality-pointer-line {
+  stroke: var(--spec-accent, var(--ed-pointer, #a78bfa));
+}
+
+.speciality-annotation .speciality-label-box {
+  border-color: var(--spec-accent, var(--ed-border, rgba(167, 139, 250, 0.35)));
+}
+
+.speciality-annotation .speciality-eyebrow {
+  color: var(--spec-accent, var(--ed-accent, #a78bfa));
+}
+
+.speciality-annotation.is-threadrush .speciality-marker-dot {
+  background: var(--spec-accent, #3b82f6);
+  box-shadow: 0 0 12px var(--spec-accent, rgba(59, 130, 246, 0.85));
+}
+
+.speciality-annotation.is-threadrush .speciality-focus-ring {
+  border-color: var(--spec-accent, rgba(59, 130, 246, 0.65));
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.25);
+}
+
+.is-threadrush .zyntra-progress-fill {
+  background: linear-gradient(90deg, #ef4444 0%, #3b82f6 100%);
+}
+
+.is-threadrush .zyntra-final-kicker {
+  color: #60a5fa;
+}
+
+.is-threadrush .zyntra-explore-cta {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(239, 68, 68, 0.6);
+}
+
+.is-threadrush .zyntra-explore-cta:hover {
+  background: rgba(59, 130, 246, 0.32);
+  border-color: #60a5fa;
+}
+
+.zyntra-edition-bridge.is-threadrush-bridge .zyntra-bridge-kicker {
+  color: #ef4444;
+}
+
+.zyntra-edition-bridge.is-threadrush-bridge .zyntra-bridge-title {
+  background: linear-gradient(90deg, #ef4444 0%, #f8fafc 50%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Phase 8 — Character Background, Blackout Contrast, Unified #F2F2F2 Typography & Bottom-Right Branding */
+.zyntra-character-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: lighten;
+}
+
+.zyntra-character-img {
+  height: 82vh;
+  width: auto;
+  max-width: 88vw;
+  object-fit: contain;
+  transform: scale(1.06);
+  -webkit-mask-image: radial-gradient(ellipse 76% 78% at 50% 48%, rgba(0, 0, 0, 0.28) 22%, #000 55%, transparent 92%);
+  mask-image: radial-gradient(ellipse 76% 78% at 50% 48%, rgba(0, 0, 0, 0.28) 22%, #000 55%, transparent 92%);
+}
+
+.zyntra-character-bg.has-tight-mask .zyntra-character-img {
+  -webkit-mask-image: radial-gradient(ellipse 62% 68% at 50% 48%, rgba(0, 0, 0, 0.24) 20%, #000 48%, transparent 76%);
+  mask-image: radial-gradient(ellipse 62% 68% at 50% 48%, rgba(0, 0, 0, 0.24) 20%, #000 48%, transparent 76%);
+}
+
+.zyntra-character-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 64% 64% at 50% 50%,
+    rgba(5, 5, 8, 0.18) 0%,
+    rgba(5, 5, 8, 0.72) 100%
+  );
+}
+
+/* Let character background frame the centered sharp product cleanly */
+.zyntra-video-stage-box {
+  z-index: 2;
+}
+
+.zyntra-video-el {
+  -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, #000 72%, transparent 100%);
+}
+
+/* Priority Blackout Foreground Visibility & Silver Rim Definition */
+.zyntra-hero-sticky.is-blackout .zyntra-video-el {
+  filter: contrast(1.12) brightness(1.08);
+}
+
+.zyntra-hero-sticky.is-blackout .zyntra-video-stage-box::before {
+  content: '';
+  position: absolute;
+  inset: 8% 36%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 50% 85% at 50% 50%,
+    rgba(226, 232, 240, 0.14) 0%,
+    rgba(147, 51, 234, 0.08) 55%,
+    transparent 100%
+  );
+}
+
+/* Clear top rim of the can by anchoring edition selector in top nav plane */
+.zyntra-edition-indicator {
+  top: 0.95rem;
+  z-index: 16;
+}
+
+/* Unified Solid #F2F2F2 & #A5A5A5 Typography System across all 3 editions */
+.zyntra-final-hero {
+  max-width: 30rem;
+}
+
+.zyntra-final-kicker,
+.zyntra-bridge-kicker,
+.speciality-eyebrow {
+  color: #a5a5a5;
+}
+
+.zyntra-final-heading,
+.is-blackout .zyntra-final-heading,
+.zyntra-bridge-title,
+.zyntra-edition-bridge.is-threadrush-bridge .zyntra-bridge-title,
+.speciality-title {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #f2f2f2 !important;
+}
+
+.zyntra-final-sub,
+.zyntra-bridge-sub,
+.speciality-desc {
+  color: #a5a5a5;
+}
+
+/* Bottom-Right ZYNTRA Product Branding (covers/replaces Gemini watermark zone) */
+.zyntra-bottom-right-brand {
+  position: absolute;
+  right: clamp(1.25rem, 3.5vw, 3rem);
+  bottom: clamp(1.25rem, 3.2vh, 2.25rem);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  padding: 0.55rem 0.85rem;
+  background: rgba(5, 5, 8, 0.84);
+  border-right: 2px solid #f2f2f2;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.zyntra-br-line {
+  width: 1.75rem;
+  height: 1px;
+  background: var(--ed-accent, #a78bfa);
+  margin-bottom: 0.1rem;
+}
+
+.zyntra-br-name {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f2f2f2;
+  line-height: 1;
+}
+
+.zyntra-br-sub {
+  font-size: 0.54rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a5a5a5;
+}
+
+@media (max-width: 768px) {
+  .zyntra-character-img {
+    height: 58vh;
+    max-width: 96vw;
+  }
+  .zyntra-edition-indicator {
+    top: 3.85rem;
+  }
+  .zyntra-final-hero {
+    bottom: 7.4rem;
+    left: 1.15rem;
+    max-width: 88vw;
+  }
+  .zyntra-bottom-right-brand {
+    right: 1rem;
+    bottom: 3.4rem;
+    padding: 0.4rem 0.65rem;
+  }
+  .zyntra-br-name {
+    font-size: 0.85rem;
+  }
+  .zyntra-br-sub {
+    font-size: 0.48rem;
+  }
+}

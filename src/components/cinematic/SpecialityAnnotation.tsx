@@ -16,7 +16,7 @@ export function SpecialityAnnotation({
   setRefs,
 }: {
   spec: EditionSpecialitySpec;
-  editionId: 'original' | 'blackout';
+  editionId: 'original' | 'blackout' | 'threadrush';
   isMobile: boolean;
   setRefs: (refs: SpecialityAnnotationRefs) => void;
 }) {
@@ -46,7 +46,12 @@ export function SpecialityAnnotation({
       }}
       className={`speciality-annotation is-${editionId}`}
       data-speciality-id={spec.id}
-      style={{ opacity: 0 }}
+      style={
+        {
+          opacity: 0,
+          ...(spec.accentColor ? { '--spec-accent': spec.accentColor } : {}),
+        } as React.CSSProperties
+      }
     >
       <svg
         className="speciality-svg-layer"
