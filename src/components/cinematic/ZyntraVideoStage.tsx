@@ -17,6 +17,8 @@ export function ZyntraVideoStage({
   finalHeroRef,
   can3DRef,
   isMobile,
+  isActive,
+  videoStatus,
   setAnnotationRefs,
   onExploreClick,
   onSelectEdition,
@@ -28,6 +30,8 @@ export function ZyntraVideoStage({
   finalHeroRef: React.RefObject<HTMLDivElement | null>;
   can3DRef: React.RefObject<HTMLDivElement | null>;
   isMobile: boolean;
+  isActive: boolean;
+  videoStatus: 'loading' | 'ready' | 'stalled' | 'error';
   setAnnotationRefs: (index: number) => (refs: SpecialityAnnotationRefs) => void;
   onExploreClick: (targetId: string) => void;
   onSelectEdition: (editionId: 'original' | 'blackout' | 'threadrush') => void;
@@ -63,10 +67,21 @@ export function ZyntraVideoStage({
           poster={edition.posterSrc}
           muted
           playsInline
-          preload="auto"
+          preload={isActive ? 'auto' : 'metadata'}
           disablePictureInPicture
           className="zyntra-video-el"
         />
+
+        {videoStatus === 'stalled' ? (
+          <div className="zyntra-video-status" role="status">
+            Buffering high-definition frames…
+          </div>
+        ) : null}
+        {videoStatus === 'error' ? (
+          <div className="zyntra-video-status" role="alert">
+            Video playback unavailable — showing edition poster.
+          </div>
+        ) : null}
 
         <div className="zyntra-annotations-layer">
           {edition.specialities.map((spec, idx) => (

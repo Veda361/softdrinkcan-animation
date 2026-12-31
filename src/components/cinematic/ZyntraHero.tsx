@@ -17,8 +17,32 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+type VideoStatus = 'loading' | 'ready' | 'stalled' | 'error';
+
+const blobUrlCache = new Map<string, Promise<string>>();
+
+function warmVideoBlob(src: string): Promise<string> {
+  const existing = blobUrlCache.get(src);
+  if (existing) return existing;
+
+  const promise = fetch(src)
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.blob();
+    })
+    .then((blob) => URL.createObjectURL(blob))
+    .catch((err) => {
+      blobUrlCache.delete(src);
+      throw err;
+    });
+
+  blobUrlCache.set(src, promise);
+  return promise;
+}
+
 function ZyntraEditionSection({
   edition,
+  nextEditionSrc,
   allEditions,
   activeEditionId,
   isMobile,
@@ -28,6 +52,7 @@ function ZyntraEditionSection({
   onExploreClick,
 }: {
   edition: ZyntraEditionConfig;
+  nextEditionSrc?: string;
   allEditions: ZyntraEditionConfig[];
   activeEditionId: 'original' | 'blackout' | 'threadrush';
   isMobile: boolean;
@@ -41,6 +66,9 @@ function ZyntraEditionSection({
   const finalHeroRef = useRef<HTMLDivElement | null>(null);
   const can3DRef = useRef<HTMLDivElement | null>(null);
   const annotationRefs = useRef<Array<SpecialityAnnotationRefs>>([]);
+  const [videoStatus, setVideoStatus] = useState<VideoStatus>('loading');
+
+  const isActive = edition.id === activeEditionId;
 
   const setAnnotationRefs = useCallback(
     (index: number) => (refs: SpecialityAnnotationRefs) => {
@@ -49,6 +77,44 @@ function ZyntraEditionSection({
     []
   );
 
+  // Prioritize active video into in-memory Blob for zero-latency Vercel scrubbing,
+  // then warm the next adjacent edition sequentially.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !isActive || reducedMotion) return;
+
+    let cancelled = false;
+    void warmVideoBlob(edition.videoSrc)
+      .then((blobUrl) => {
+        if (cancelled) return;
+        if (video.src !== blobUrl) {
+          const prevTime = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+          video.src = blobUrl;
+          if (prevTime > 0) {
+            video.addEventListener(
+              'loadedmetadata',
+              () => {
+                if (!cancelled && Number.isFinite(video.duration) && video.duration > 0) {
+                  video.currentTime = Math.min(video.duration - 0.001, prevTime);
+                }
+              },
+              { once: true }
+            );
+          }
+        }
+        if (nextEditionSrc) {
+          void warmVideoBlob(nextEditionSrc).catch(() => {});
+        }
+      })
+      .catch(() => {
+        // Fallback cleanly to faststart streaming URL
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isActive, edition.videoSrc, nextEditionSrc, reducedMotion]);
+
   useEffect(() => {
     const trackEl = trackRef.current;
     const video = videoRef.current;
@@ -56,9 +122,18 @@ function ZyntraEditionSection({
 
     let destroyed = false;
     let rafId = 0;
+    let rvfcId = 0;
     let duration = 0;
     let targetProgress = 0;
     let needsSeek = false;
+    let stallTimer: number | null = null;
+
+    const clearStallTimer = () => {
+      if (stallTimer !== null) {
+        window.clearTimeout(stallTimer);
+        stallTimer = null;
+      }
+    };
 
     const ensurePaused = () => {
       if (!video.paused) video.pause();
@@ -78,8 +153,12 @@ function ZyntraEditionSection({
       if (duration <= 0 || video.readyState < 1) return;
       const desiredTime = clampToSeekable(targetProgress * duration);
       if (!video.seeking && Math.abs(video.currentTime - desiredTime) > 0.012) {
-        video.currentTime = desiredTime;
-        needsSeek = false;
+        try {
+          video.currentTime = desiredTime;
+          needsSeek = false;
+        } catch {
+          // Wait for seekable range
+        }
       }
     };
 
@@ -88,7 +167,9 @@ function ZyntraEditionSection({
       rafId = window.requestAnimationFrame(() => {
         rafId = 0;
         applySeekIfReady();
-        if (needsSeek && !destroyed) scheduleSeek();
+        if (needsSeek && !destroyed && !video.seeking) {
+          scheduleSeek();
+        }
       });
     };
 
@@ -140,16 +221,51 @@ function ZyntraEditionSection({
 
     const onLoadedMetadata = () => {
       if (destroyed) return;
-      duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
+      const d = video.duration;
+      duration = Number.isFinite(d) && d > 0 ? d : edition.durationSeconds;
       ensurePaused();
+      setVideoStatus('ready');
+      clearStallTimer();
       needsSeek = true;
       scheduleSeek();
     };
 
+    const onCanPlay = () => {
+      if (destroyed) return;
+      clearStallTimer();
+      setVideoStatus('ready');
+      applySeekIfReady();
+    };
+
+    const onSeeking = () => {
+      if (destroyed) return;
+      clearStallTimer();
+      stallTimer = window.setTimeout(() => {
+        if (!destroyed && video.seeking) {
+          setVideoStatus('stalled');
+        }
+      }, 900);
+    };
+
     const onSeeked = () => {
       if (destroyed) return;
+      clearStallTimer();
+      setVideoStatus('ready');
       ensurePaused();
       if (needsSeek) scheduleSeek();
+    };
+
+    const onWaitingOrStalled = () => {
+      if (destroyed) return;
+      if (video.readyState < 2) {
+        setVideoStatus('stalled');
+      }
+    };
+
+    const onError = () => {
+      if (destroyed) return;
+      clearStallTimer();
+      setVideoStatus('error');
     };
 
     const onVisibilityChange = () => {
@@ -163,8 +279,31 @@ function ZyntraEditionSection({
       }
     };
 
+    // Monitor presented frames when supported (Safari/Chrome) without driving extra seeks
+    type VideoWithRVFC = HTMLVideoElement & {
+      requestVideoFrameCallback?: (cb: () => void) => number;
+      cancelVideoFrameCallback?: (handle: number) => void;
+    };
+    const vWithRvfc = video as VideoWithRVFC;
+    const armFrameMonitor = () => {
+      if (destroyed || !vWithRvfc.requestVideoFrameCallback) return;
+      rvfcId = vWithRvfc.requestVideoFrameCallback(() => {
+        if (!destroyed) {
+          clearStallTimer();
+          setVideoStatus('ready');
+          armFrameMonitor();
+        }
+      });
+    };
+    armFrameMonitor();
+
     video.addEventListener('loadedmetadata', onLoadedMetadata);
+    video.addEventListener('canplay', onCanPlay);
+    video.addEventListener('seeking', onSeeking);
     video.addEventListener('seeked', onSeeked);
+    video.addEventListener('waiting', onWaitingOrStalled);
+    video.addEventListener('stalled', onWaitingOrStalled);
+    video.addEventListener('error', onError);
     video.addEventListener('play', ensurePaused);
     document.addEventListener('visibilitychange', onVisibilityChange);
 
@@ -195,9 +334,18 @@ function ZyntraEditionSection({
     return () => {
       destroyed = true;
       st.kill();
+      clearStallTimer();
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (rvfcId && vWithRvfc.cancelVideoFrameCallback) {
+        vWithRvfc.cancelVideoFrameCallback(rvfcId);
+      }
       video.removeEventListener('loadedmetadata', onLoadedMetadata);
+      video.removeEventListener('canplay', onCanPlay);
+      video.removeEventListener('seeking', onSeeking);
       video.removeEventListener('seeked', onSeeked);
+      video.removeEventListener('waiting', onWaitingOrStalled);
+      video.removeEventListener('stalled', onWaitingOrStalled);
+      video.removeEventListener('error', onError);
       video.removeEventListener('play', ensurePaused);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       ensurePaused();
@@ -231,6 +379,8 @@ function ZyntraEditionSection({
         finalHeroRef={finalHeroRef}
         can3DRef={can3DRef}
         isMobile={isMobile}
+        isActive={isActive}
+        videoStatus={videoStatus}
         setAnnotationRefs={setAnnotationRefs}
         onExploreClick={onExploreClick}
         onSelectEdition={onSelectEdition}
@@ -280,6 +430,7 @@ export function ZyntraHero() {
     <div id="zyntra-hero">
       <ZyntraEditionSection
         edition={ZYNTRA_EDITIONS[0]}
+        nextEditionSrc={ZYNTRA_EDITIONS[1].videoSrc}
         allEditions={ZYNTRA_EDITIONS}
         activeEditionId={activeEditionId}
         isMobile={isMobile}
@@ -299,6 +450,7 @@ export function ZyntraHero() {
 
       <ZyntraEditionSection
         edition={ZYNTRA_EDITIONS[1]}
+        nextEditionSrc={ZYNTRA_EDITIONS[2].videoSrc}
         allEditions={ZYNTRA_EDITIONS}
         activeEditionId={activeEditionId}
         isMobile={isMobile}
